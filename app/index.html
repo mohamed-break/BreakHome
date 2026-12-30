@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break Home</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="bg"><canvas id="scene" width="1920" height="1080"></canvas>
+<canvas id="fade" width="1920" height="1080"></canvas>
+<canvas id="fx" width="960" height="540"></canvas></div>
+<canvas id="s1" class="stars" width="1920" height="620"></canvas>
+<canvas id="s2" class="stars" width="1920" height="620"></canvas>
+<div id="meteor"></div>
+<div id="air"><div id="sun"><i></i></div><canvas id="clouds" width="960" height="180"></canvas><div id="rain"></div></div>
+<main>
+  <div id="weather"></div>
+  <div id="now"><div id="clock"><span id="hm"></span><span id="sec"></span><span id="rt"><span id="ap"></span></span></div><p id="date"></p></div>
+  <div id="cal"><h2 id="calTitle"></h2><div id="list"></div></div>
+  <div id="count"><p id="who"></p><p id="left"></p></div>
+  <div id="glow"></div>
+  <nav id="apps"></nav>
+  <p id="label"></p>
+  <p id="credit"></p>
+</main>
+<div id="panel"><div id="sheet"><h1 id="sheetTitle"></h1><div id="view"><div id="rows"></div></div><p id="hint"></p></div></div>
+<div id="all"><h1><span id="allTitle"></span><small id="allCount"></small></h1><div id="allView"><div id="cells"></div></div></div>
+<div id="wxp"><div id="wxbox"><h1 id="wxTitle"></h1><div id="wxBody"><div id="wxIn"></div></div><div id="wxFoot"><span id="wxHint"></span><button id="wxClose"></button></div></div></div>
+<div id="mp"><div id="msheet"><h1 id="mTitle"></h1><p id="mSub"></p><div id="mView"><div id="mList"></div></div><div id="mNow"></div><p id="mHint"></p></div></div>
+<div id="mChip"><div id="mArt"><div id="mEq"><i></i><i></i><i></i><i></i></div></div><div id="mChipInfo"></div><div id="mCtl"><button id="mPrev" class="mb2"></button><button id="mBtn"></button><button id="mNext" class="mb2"></button><button id="mRep" class="mb2"></button></div></div>
+<audio id="au"></audio>
+<object id="avobj" type="application/avplayer" style="position:absolute;left:0;top:0;width:1px;height:1px"></object>
+<audio id="athan"></audio>
+<div id="prayp"><div id="praybox"><div id="prayIcon"></div><p id="prayMsg"></p><h1 id="prayName"></h1><p id="prayTime"></p><button id="prayClose"></button></div></div>
+<div id="news"><div id="newsTrack"></div></div>
+<div id="newsp"><div id="newsbox"><span id="newsSec"></span><h1 id="newsTitle2"></h1><p id="newsMeta"></p><div id="newsBody"><div id="newsBodyIn"></div></div><div id="newsFoot"><span id="newsHint"></span><button id="newsClose"></button></div></div></div>
+<div id="exitp"><div id="exitbox"><h1 id="exitMsg"></h1><div id="exitBtns"><button id="exitStay"></button><button id="exitGo"></button></div></div></div>
+<div id="toast"></div>
+<script src="$WEBAPIS/webapis/webapis.js"></script>
+<script src="js/prayer.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/music.js"></script>
+<script src="js/news.js"></script>
+<script src="js/home.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

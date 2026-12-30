@@ -1,0 +1,9 @@
+Break Home
+
+Photos
+- Riyadh skyline at dusk; Kingdom Tower sunset: B.alotaby, CC BY-SA 4.0, relit for each time of day
+- At-Turaif, Diriyah: Unnaugan, CC BY-SA 4.0, relit for each time of day
+  Licence: https://creativecommons.org/licenses/by-sa/4.0/
+Fonts: IBM Plex Sans and IBM Plex Sans Arabic, SIL Open Font License 1.1 (fonts/OFL-LICENSE.txt)
+Home button idea: AeroTizen (MIT), https://github.com/helalaou/AeroTizen
+App names and icons belong to their owners. Radio, recitation, news and weather come from their own providers.

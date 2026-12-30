@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://break.home/BreakHome" version="2.7.1" viewmodes="maximized">
+    <tizen:application id="BrkHome001.BreakHome" package="BrkHome001" required_version="5.0"/>
+    <content src="index.html"/>
+    <tizen:app-control><tizen:src name="index.html" reload="disable"/><tizen:operation name="http://tizen.org/appcontrol/operation/main"/></tizen:app-control>
+    <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+    <icon src="icon.png"/>
+    <name>BreakHome</name>
+    <access origin="*" subdomains="true"/>
+    <tizen:service id="BrkHome001.Watcher" on-boot="true" auto-restart="true">
+        <tizen:content src="service/index.js"/>
+        <tizen:name>BreakHomeButton</tizen:name>
+        <tizen:description>Opens Break Home when the Home button is pressed</tizen:description>
+    </tizen:service>
+    <tizen:metadata key="http://samsung.com/tv/metadata/allow.bgservice" value="true"/>
+    <tizen:profile name="tv-samsung"/>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.info"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.window"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.channel"/>
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="enable" encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>
