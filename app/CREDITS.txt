@@ -7,3 +7,4 @@ Photos
 Fonts: IBM Plex Sans and IBM Plex Sans Arabic, SIL Open Font License 1.1 (fonts/OFL-LICENSE.txt)
 Home button idea: AeroTizen (MIT), https://github.com/helalaou/AeroTizen
 App names and icons belong to their owners. Radio, recitation, news and weather come from their own providers.
+Arch, Window and Skyline scenes: from designs supplied by the owner of this project.

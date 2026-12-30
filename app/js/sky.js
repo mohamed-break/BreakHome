@@ -41,6 +41,8 @@
     ctx.clip(); ctx.fillStyle = 'rgba(130,130,140,.22)'; [[-.3, -.3, .26], [.25, -.1, .2], [-.1, .35, .22], [.4, .4, .12], [.1, -.6, .12]].forEach(function (c) { var s = ctx.createRadialGradient(c[0] * r, c[1] * r, 0, c[0] * r, c[1] * r, c[2] * r * 1.7); s.addColorStop(0, 'rgba(110,112,128,.5)'); s.addColorStop(1, 'rgba(110,112,128,0)'); ctx.fillStyle = s; ctx.fillRect(-r, -r, 2 * r, 2 * r); });
     ctx.restore();
   }
+  /* the same moon on a canvas of its own */
+  function moonOn(c, day, min) { var was = ctx; ctx = c.getContext('2d'); ctx.clearRect(0, 0, c.width, c.height); moon(day, min, c.width / 2, c.height / 2, c.width * 0.14, 1); ctx = was; }
   function scene(o) {
     var alt = function (m) { return Prayer.altitude(o.day, m, o.lat, o.lng, 3); }, peak = alt(o.P[2]), now = alt(o.min), x0 = 262, x1 = 1658;
     function lx(m) { return m < o.P[0] ? 88 + (x0 - 88) * m / o.P[0] : m > o.P[5] ? x1 + (1832 - x1) * (m - o.P[5]) / (1440 - o.P[5]) : x0 + (x1 - x0) * (m - o.P[0]) / (o.P[5] - o.P[0]); }
@@ -53,7 +55,7 @@
     var shown = real || 'desert'; if (last && shown !== last && shown !== 'wait') fadeFrom(); if (shown !== 'wait') last = shown;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     if (real && real !== 'wait') drawPhoto(set, now, dull);
-    if (now < 0 && dull < 0.6 && (!real || real !== 'wait' && PHOTOS[real] && PHOTOS[real].moon)) moon(o.day, o.min, o.rtl ? 1318 : 602, 330, 46, Math.min(1, -now / 8) * (dull ? 0.5 : 1));
+    if (!o.own && now < 0 && dull < 0.6 && (!real || real !== 'wait' && PHOTOS[real] && PHOTOS[real].moon)) moon(o.day, o.min, o.rtl ? 1318 : 602, 330, 46, Math.min(1, -now / 8) * (dull ? 0.5 : 1));
     if (o.rtl) ctx.setTransform(-1, 0, 0, 1, W, 0);
     if (!real) { if (now > -14 && now < 12 && !dull) { var sx = lx(o.min), w = 1 - Math.abs(now + 1) / 13; g = ctx.createRadialGradient(sx, HZ, 0, sx, HZ, 620); g.addColorStop(0, 'rgba(255,150,80,' + 0.55 * w + ')'); g.addColorStop(1, 'rgba(255,120,80,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, HZ + 20); }
     var ink = mix(C[3], C[4], 0.55);
@@ -70,7 +72,7 @@
      fixed: the image already has its own baked-in lighting, so don't re-darken it by time of day. */
   /* Every photo ships as three lit copies (-day, -dusk, -night); the sun's real height picks and blends them.
      moon: there is open sky where the moon is drawn. */
-  var PHOTOS = { skyline: { lit: 1, moon: 1 }, sunset: { lit: 1, moon: 1 }, turaif: { lit: 1, moon: 1 }, dunes: { lit: 1, moon: 1 }, 'kingdom-night': { lit: 1, moon: 1 }, 'kafd-plaza': { lit: 1 }, najdi: { lit: 1 }, mine: { moon: 0 } };
+  var PHOTOS = { skyline: { lit: 1, moon: 1 }, sunset: { lit: 1, moon: 1 }, turaif: { lit: 1, moon: 1 }, dunes: { lit: 1, moon: 1 }, 'kingdom-night': { lit: 1, moon: 1 }, 'kafd-plaza': { lit: 1 }, najdi: { lit: 1 }, mine: { moon: 0 }, 'lay-arch': { raw: 1 }, 'lay-window': { raw: 1 }, 'lay-skyline': { raw: 1 } };   /* raw: a finished night scene, shown as it is */
   var TONE = { day: [[196, 206, 222], [214, 216, 220]], dusk: [[194, 188, 204], [206, 204, 210]], night: [[232, 234, 246], [236, 236, 244]] };
   function phases(alt) {
     function m(a, b) { return Math.max(0, Math.min(1, (alt - a) / (b - a))); }
@@ -102,6 +104,7 @@
     });
     ctx.globalAlpha = 1;
     if (shownSet !== set) { shownSet = set; var keep = {}; set.ls.forEach(function (l) { keep[l.key] = 1; }); Object.keys(cache).forEach(function (c) { if (!keep[c] && c !== 'mine' && cache[c].ok) delete cache[c]; }); }   /* decoded photos are big: hold only what is on screen */
+    if (PHOTOS[set.bg] && PHOTOS[set.bg].raw) return;
     ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = grad(0, HZ, css(mix(top, [110, 118, 130], dull * 0.6)), css(mix(bot, [120, 126, 136], dull * 0.6))); ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'source-over';
     var sh = 1 - 0.45 * Math.max(0, Math.min(1, (now - 3) / 9));   /* lighter text shading by day, so daylight looks like daylight */
@@ -142,6 +145,7 @@
     najdi: { twk: 0.5, bloom: 0.4, dust: 1.6 },                      /* an interior: light and dust only */
     sunset: { twk: 1, bloom: 0.7, dust: 1, sky: 0.7, meteor: 0.8, air: 0.8, sat: 0.7, birds: 0.7 },
     turaif: { twk: 0.6, bloom: 0.4, dust: 0.9, sky: 0.9, air: 0.6, birds: 0.9, meteor: 0.7 },
+    'lay-arch': { twk: 1, dust: 0.6 }, 'lay-window': { twk: 1, dust: 0.6 }, 'lay-skyline': { twk: 1, dust: 0.6 },
     mine: { twk: 0.4, bloom: 0.3, dust: 0.8 } };
   function fxProfile(bg) { return MO[bg] || { twk: 0.4, bloom: 0.4, dust: 0.8, birds: 0.5, air: 0.4 }; }
   function buildPoints(name) {
@@ -214,5 +218,5 @@
   function motionOff() { fxLvl = 0; fxBg = null; if (fxX) { fxX.setTransform(1, 0, 0, 1, 0, 0); fxX.clearRect(0, 0, FW, FH); } if (fxRAF) { cancelAnimationFrame(fxRAF); fxRAF = 0; } }
   function motionPause(b) { fxPause = !!b; }
 
-  window.Sky = { scene: scene, layers: layers, photo: photo, motion: motion, motionOff: motionOff, motionPause: motionPause, ready: function (f) { onReady = f; } };
+  window.Sky = { scene: scene, moonOn: moonOn, layers: layers, photo: photo, motion: motion, motionOff: motionOff, motionPause: motionPause, ready: function (f) { onReady = f; } };
 })();

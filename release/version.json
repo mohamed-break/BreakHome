@@ -1,16 +1,16 @@
 {
- "v": "2.8.1",
+ "v": "2.9.0",
  "shell": 1,
  "notes": {
-  "en": "The Updates screen now says when automatic updates are off.",
-  "ar": "شاشة التحديثات توضح الآن عندما يكون التحديث التلقائي متوقفًا."
+  "en": "New: Layouts. Choose how the home screen looks in Settings > Layout.",
+  "ar": "جديد: التصاميم. اختر شكل الشاشة الرئيسية من الإعدادات > التصميم."
  },
  "ed": {
   "t5": {
    "code": {
-    "u": "release/2.8.1/t5.json",
-    "sha": "180320ec50a2836018a634eae5f69644575304c749d0836e2d8a7b63429f92b5",
-    "size": 171241
+    "u": "release/2.9.0/t5.json",
+    "sha": "d302cb2a8e10461dfe96cfaddfe1e136d185fca923b9713c629c37de2d2dda74",
+    "size": 186380
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",
@@ -38,8 +38,11 @@
     "photos/kafd-plaza-dusk.jpg": "de3ea9802cddbfbdadf8c36b7d7e9adea94382140ab81711cbb1726c72dc3409",
     "photos/kingdom-night-night.jpg": "b9a16246356d37d6b73c618e5677658689892668fb12299cfda9491fe2ce5f54",
     "photos/skyline-dusk.jpg": "584a7597b02c782ee7179fb4ff8bb6a0b91fa19b166c987f67b217b8eaa02783",
+    "photos/lay-arch.jpg": "7fe1a75b62c5f0a5b534dfa46ee5fb76cb7b74b60216ade940b633df16331f48",
     "photos/najdi-day.jpg": "19a8f5db648d8aa46a337ebc3a7d51a233f679959869c766ecea29b2303537fd",
     "photos/dunes-day.jpg": "1861f19eb6e9728f38ed86e18f297e0687ad1cd9ffdc83f1616c406d43e429a3",
+    "photos/lay-skyline.jpg": "de1aac38a6051380a81b2237d1781ea8ccbf37fbfc358c74bfccf3830695f8b5",
+    "photos/lay-window.jpg": "ffbcad0e693570e8a326133f53a0cd3308d7786cf6dbaf78059c5ab7d94b0f18",
     "photos/kafd-plaza-night.jpg": "8d75dc4edb267b641156ece37877fb533f5b8f6163eacf8810a706f56f6dc7eb",
     "photos/sunset-day.jpg": "62418f4131e6f288973a4a8c94e318b6049391f7865081cccf65ba0ebb853221",
     "photos/sunset-night.jpg": "14b9cb9c0809bf17ddb61b0a3ba74ed06a20f271e2cdf5f0b0b10c5b4216b698",
@@ -50,9 +53,9 @@
   },
   "t3": {
    "code": {
-    "u": "release/2.8.1/t3.json",
-    "sha": "b1497e2403a3bcde7f0a263aedaa40bc8eeec718759d1d8f0e94a337808697b7",
-    "size": 171396
+    "u": "release/2.9.0/t3.json",
+    "sha": "f5e7975b99ffa12c88637fc4e3044c311790f67777e90eeaf0df76a90c175e91",
+    "size": 186539
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",
@@ -80,8 +83,11 @@
     "photos/kafd-plaza-dusk.jpg": "de3ea9802cddbfbdadf8c36b7d7e9adea94382140ab81711cbb1726c72dc3409",
     "photos/kingdom-night-night.jpg": "b9a16246356d37d6b73c618e5677658689892668fb12299cfda9491fe2ce5f54",
     "photos/skyline-dusk.jpg": "584a7597b02c782ee7179fb4ff8bb6a0b91fa19b166c987f67b217b8eaa02783",
+    "photos/lay-arch.jpg": "7fe1a75b62c5f0a5b534dfa46ee5fb76cb7b74b60216ade940b633df16331f48",
     "photos/najdi-day.jpg": "19a8f5db648d8aa46a337ebc3a7d51a233f679959869c766ecea29b2303537fd",
     "photos/dunes-day.jpg": "1861f19eb6e9728f38ed86e18f297e0687ad1cd9ffdc83f1616c406d43e429a3",
+    "photos/lay-skyline.jpg": "de1aac38a6051380a81b2237d1781ea8ccbf37fbfc358c74bfccf3830695f8b5",
+    "photos/lay-window.jpg": "ffbcad0e693570e8a326133f53a0cd3308d7786cf6dbaf78059c5ab7d94b0f18",
     "photos/kafd-plaza-night.jpg": "8d75dc4edb267b641156ece37877fb533f5b8f6163eacf8810a706f56f6dc7eb",
     "photos/sunset-day.jpg": "62418f4131e6f288973a4a8c94e318b6049391f7865081cccf65ba0ebb853221",
     "photos/sunset-night.jpg": "14b9cb9c0809bf17ddb61b0a3ba74ed06a20f271e2cdf5f0b0b10c5b4216b698",

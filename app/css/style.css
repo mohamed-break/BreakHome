@@ -105,7 +105,7 @@ h1{font-size:48px;font-weight:600;margin-bottom:28px}
 .photo main{text-shadow:0 1px 10px rgba(0,0,0,.45)}
 #credit{position:absolute;top:984px;width:700px;font-size:18px;line-height:24px;opacity:.8;direction:ltr}
 [dir=ltr] #credit{right:88px;text-align:right}[dir=rtl] #credit{left:88px;text-align:left}
-#panel.bg{background:none}#panel.bg #sheet{width:640px;margin-inline-start:1280px}
+#panel.bg,#panel.lay{background:none}#panel.lay #sheet,#panel.bg #sheet{width:640px;margin-inline-start:1280px}
 .photo #cal::before{content:'';position:absolute;z-index:-1;top:-60px;left:-88px;right:-88px;bottom:-70px;background:radial-gradient(closest-side,rgba(5,8,24,.66) 40%,rgba(5,8,24,.5) 65%,rgba(5,8,24,0))}
 /* Music player */
 #panel,#all,#mp,#wxp,#prayp,#newsp,#exitp{z-index:40}   /* panels and popups sit above the audio chip and the news strip */
@@ -301,3 +301,108 @@ html[lang=ar] #newsTrack{animation-name:marqR}
 .app b{font-weight:inherit;overflow:hidden;text-overflow:ellipsis}.app.real b{display:none}.app.add svg{margin:auto auto 8px}.app.add{align-items:center;text-align:center}
 .tp{position:relative;flex:0 0 auto;width:54px;height:54px;margin-inline-end:22px;border-radius:12px;overflow:hidden;font-style:normal;font-weight:600;line-height:54px;text-align:center;color:#fff}.tp img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
 .tight .app{padding:0 7px 9px;font-size:18px;line-height:22px}.tight .app.sys{font-size:18px;line-height:21px;padding:0 5px 8px;align-items:center;text-align:center}.tight .app svg{width:38px;height:38px;margin:12px 0 auto}
+
+/* ==== layouts: Arch, Window, Skyline. Gold on navy; places are the same in both languages, only the text direction changes ==== */
+#moon,#arc{display:none;position:absolute}
+#arc{top:0;left:0;width:1920px;height:1080px}.l-arch:not(.own) #arc{display:block}
+.lay #moon{display:block}
+.lay body{background:#030814}
+.lay .photo main,.lay main{text-shadow:0 1px 8px rgba(0,4,16,.55)}
+.lay.own .stars,.lay.own #meteor,.lay.own #air{display:none}
+.lay:not(.own) main::before{content:'';position:absolute;z-index:-2;top:0;left:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(3,8,22,.82),rgba(3,8,22,.62) 48%,rgba(3,8,22,.18) 62%,rgba(3,8,22,.3) 74%,rgba(3,8,22,.86))}
+.lay main{z-index:0}
+.lay .photo #cal::before,.lay .photo #weather::before{display:none}
+.lay #hm{color:#fff}.lay #sec,.lay #ap,.lay #left{color:#fcc272}.lay #date,.lay #who,.lay #calTitle,.lay .cond{color:#f3f5fb}
+.lay #weather .tc{color:#fcc272!important}.lay #weather .fc i:first-child{color:#86d4f5!important}
+.lay .fc div{text-align:center;width:auto;flex:1 1 0;font-size:25px}.lay .fc svg{margin:4px auto}
+.lay .fc span{font-weight:400;white-space:nowrap}
+.lay .wc{stroke:#eef3fb;fill:rgba(120,136,168,.5)}.lay .ws{stroke:#fcb84d}.lay .wsf{fill:#fcb84d}
+.lay #now{position:static}.lay #clock{position:absolute;text-align:center}.lay #date{position:absolute;white-space:nowrap}
+.lay #count{width:auto}.lay #left{white-space:nowrap}
+.lay #date i{font-style:normal;color:#fcc272}
+/* prayer list */
+.lay #calTitle{display:flex;align-items:center;font-weight:400;font-size:33px}.lay #calTitle svg{width:54px;height:54px;color:#fcc272;margin-inline-start:22px}
+.lay .pr{color:#f3f5fb;height:52px;font-size:28px;margin:0;padding:0 18px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.12)}
+.lay .pr b{font-size:28px}.lay .pr small{font-size:20px}
+.lay .pr:last-child{border-bottom:0}
+.lay .pr.past{opacity:.62}
+.lay .pr.on{color:#fff;background:linear-gradient(180deg,rgba(255,196,110,.3),rgba(255,176,84,.14));border:0;border-radius:18px;box-shadow:inset 0 0 0 2px #fcc272,0 0 18px rgba(252,178,84,.35)}
+/* tiles: dark glass, a small icon and the name inside */
+.lay .app,.lay .app.sys{background:linear-gradient(180deg,rgba(38,50,78,.88),rgba(12,19,38,.92))!important;border:2px solid rgba(190,206,238,.3);border-bottom-color:rgba(252,194,114,.75);border-radius:26px;align-items:center;justify-content:flex-end;text-align:center;font-weight:400;color:#f3f5fb;padding:0 6px 12px}
+.lay .app.sys svg{color:#fcc272;margin:22px 0 auto}.lay .tight .app.sys svg{margin-top:14px}
+.lay .app b,.lay .app.real b{display:block;width:100%;font-weight:400;white-space:nowrap;font-size:22px;line-height:28px}
+.lay .app img,.lay .app u{top:11%;left:20.5%!important;right:auto!important;width:59%;height:59%;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 4px 12px rgba(0,0,0,.35)}   /* a plate in the app's own colour, so logos with a clear background stay visible */
+.lay .app u{display:flex;align-items:center;justify-content:center;opacity:1;font-size:46px;line-height:1;color:#fff}.lay .app.real u{display:none}
+.lay .tight .app b{font-size:18px;line-height:24px}
+.lay #glow{top:950px;height:150px}
+/* gold wherever something is selected */
+.lay #weather.wf,.lay #mChip.mf{box-shadow:0 0 0 3px #fcc272,0 0 34px rgba(252,178,84,.45)}
+.lay #news.focus{box-shadow:inset 0 0 0 4px #fcc272}
+.lay #mChip .bf{box-shadow:0 0 0 4px #fcc272}
+.lay #sheet,.lay #msheet,.lay #wxbox,.lay #newsbox,.lay #exitbox{background:#0a1226}
+.lay .row.f,.lay .mrow.f{background:linear-gradient(90deg,#ffd694,#f4ae55);color:#101a36;box-shadow:none}
+.lay .cell.f .pic{box-shadow:0 0 0 5px #fcc272,0 0 30px rgba(252,178,84,.5)}
+.lay .hr.f{background:rgba(252,194,114,.16);box-shadow:inset 0 0 0 4px #fcc272}
+.lay #exitBtns button.f{border-color:#fcc272}.lay #exitStay.f{background:#a86f1e}
+/* audio widget */
+.lay #mChip{background:linear-gradient(180deg,rgba(30,41,68,.94),rgba(10,16,34,.95));box-shadow:0 0 0 1px rgba(252,194,114,.5);flex-wrap:wrap;justify-content:center;padding:14px 18px;border-radius:26px}
+.lay #mArt{display:none}.lay #mChipInfo{flex:1 1 200px}.lay #mBtn,.lay #mRep.on{background:#b97a22}
+.lay #label{font-size:0;line-height:0}
+/* ---- Arch ---- */
+.l-arch #weather{top:26px;left:88px;right:auto;width:1290px;height:142px;display:flex;align-items:center;margin:0;padding:0 20px;overflow:hidden}
+.l-arch .temp b{line-height:96px}
+.l-arch #weather .cond{order:1;margin:0;width:270px;font-size:29px;line-height:38px}.l-arch #weather .temp{order:2;margin:0 24px}.l-arch #weather .fc{order:3;margin:0;flex:1 1 auto}
+[dir=rtl].l-arch #weather .cond{order:3}[dir=rtl].l-arch #weather .fc{order:1}
+.l-arch .fc div{line-height:32px;border-left:1px solid rgba(255,255,255,.2)}[dir=rtl].l-arch .fc div:last-child,[dir=ltr].l-arch .fc div:first-child{border-left:0}
+.l-arch .fc svg{width:40px;height:40px;margin:1px auto}
+.l-arch .temp svg{margin-inline-end:18px}
+.l-arch #date{top:42px;left:1420px;width:412px;font-size:31px;line-height:50px;text-align:right;border-left:1px solid rgba(255,255,255,.28)}
+.l-arch #date span{display:block}.l-arch #date i{display:none}
+.l-arch #clock{top:236px;left:470px;width:1000px;height:180px;line-height:180px}
+.lay.l-arch:not(.secsm) #hm,.lay.l-arch:not(.secsm) #sec{font-size:140px}.lay.l-arch.secsm #hm{font-size:190px}
+.l-arch #moon{top:310px;left:841px;width:258px;height:258px}
+.l-arch #count{top:478px;left:470px;width:1000px}.l-arch #who{font-size:27px;line-height:36px}
+.l-arch #left,.l-skyline #left{display:inline-block;position:relative;font-size:48px;line-height:56px;font-weight:400;padding:0 34px}
+.l-arch #left::before,.l-arch #left::after,.l-skyline #left::before,.l-skyline #left::after{content:'';position:absolute;top:28px;width:120px;height:2px;background:#c4904a}
+.l-arch #left::before,.l-skyline #left::before{right:100%}.l-arch #left::after,.l-skyline #left::after{left:100%}
+.l-arch #cal{top:236px;left:88px;right:auto;width:390px;padding:18px 18px 12px;border-radius:32px;background:linear-gradient(180deg,rgba(30,42,72,.82),rgba(9,16,34,.86));box-shadow:inset 0 0 0 1px rgba(190,206,238,.26)}
+.l-arch #calTitle{margin:0 14px 10px;justify-content:space-between}
+.l-arch #mChip{top:236px;left:auto;right:88px;width:390px}
+.l-arch .app.f{transform:translateY(-10px) scale(1.07);border-color:#fcc272;background:linear-gradient(180deg,rgba(108,80,42,.96),rgba(34,28,30,.96))!important;box-shadow:0 0 26px rgba(252,178,84,.45)}
+/* ---- Window ---- */
+.l-window #cal{top:84px;left:48px;right:auto;width:410px;height:646px;padding:28px 20px;border-radius:32px;background:linear-gradient(180deg,rgba(30,40,64,.8),rgba(8,13,28,.86));box-shadow:inset 0 0 0 1px rgba(190,206,238,.24)}
+.l-window #calTitle{margin:0 14px 24px;justify-content:space-between}.l-window .pr{height:78px;font-size:30px}.l-window .pr b{font-size:31px}
+.l-window #clock{top:70px;left:486px;width:690px;height:170px;line-height:170px}
+.lay.l-window:not(.secsm) #hm,.lay.l-window:not(.secsm) #sec{font-size:146px}.lay.l-window.secsm #hm{font-size:170px}.lay.l-window:not(.secsm) #ap{font-size:32px}
+.l-window #date{top:240px;left:486px;width:640px;text-align:center;font-size:28px;line-height:44px;padding-bottom:14px;border-bottom:2px solid rgba(196,144,74,.75)}
+.l-window #moon{top:220px;left:404px;width:350px;height:350px}
+.l-window #count{top:340px;left:690px;width:420px;text-align:start;padding:0 32px}
+[dir=ltr].l-window #count{border-left:1px solid rgba(252,194,114,.4)}[dir=rtl].l-window #count{border-left:1px solid rgba(252,194,114,.4)}
+.l-window #who{font-size:28px;line-height:42px}.l-window #left{font-size:50px;line-height:62px;font-weight:400}
+.l-window #weather{top:484px;left:486px;right:auto;width:580px;height:246px;margin:0;padding:12px 28px;border-radius:28px;display:flex;flex-wrap:wrap;align-items:center;background:linear-gradient(180deg,#1b2439,#0a1122);box-shadow:inset 0 0 0 1px rgba(190,206,238,.24)}
+.l-window #weather.wf{background:linear-gradient(180deg,#2b2c38,#12182a)}
+.l-window #weather .cond{order:1;flex:1 1 200px;margin:0;font-size:28px;line-height:38px}.l-window #weather .temp{order:2}.l-window .temp svg{width:80px;height:80px;margin-inline-end:16px}.l-window .temp b{font-size:80px;line-height:92px}
+.l-window #weather .fc{order:3;flex:0 0 100%;margin:0;padding-top:8px;border-top:1px solid rgba(255,255,255,.18)}.l-window .fc div{font-size:23px;line-height:31px}.l-window .fc svg{width:42px;height:42px;margin:0 auto}
+.l-window .stale{display:none}
+.l-window #mChip{top:60px;left:1400px;right:auto;width:380px}
+.l-window .app.f{transform:none;border-color:#fcc272;background:linear-gradient(180deg,#8a6430,#3a2a1a)!important;box-shadow:0 0 0 2px #fcc272,0 0 40px rgba(252,178,84,.6)}
+/* ---- Skyline ---- */
+.l-skyline #cal{top:100px;left:128px;right:auto;width:410px;padding:0}.l-skyline #calTitle{margin:0 18px 14px;justify-content:space-between}
+.l-skyline .pr b{color:#fcdfb2}.l-skyline .pr.on b{color:#fff}
+.l-skyline #now::before,.l-skyline #now::after{content:'';position:absolute;top:120px;width:2px;height:380px;background:linear-gradient(180deg,rgba(252,194,114,0),rgba(252,194,114,.55) 50%,rgba(252,194,114,0))}
+.l-skyline #now::before{left:588px}.l-skyline #now::after{left:1366px}
+.l-skyline #clock{top:76px;left:592px;width:772px;height:160px;line-height:160px}
+.lay.l-skyline:not(.secsm) #hm,.lay.l-skyline:not(.secsm) #sec{font-size:144px}.lay.l-skyline.secsm #hm{font-size:170px}.lay.l-skyline:not(.secsm) #ap{font-size:32px}
+.l-skyline #date{top:230px;left:592px;width:772px;text-align:center;font-size:27px;line-height:42px}
+.l-skyline #moon{top:189px;left:828px;width:300px;height:300px}
+.l-skyline #count{top:394px;left:592px;width:772px}.l-skyline #who{font-size:28px;line-height:38px}
+.l-skyline #weather{top:88px;left:1400px;right:auto;width:440px;margin:0;padding:12px 18px 18px;text-align:center}
+.l-skyline .temp{justify-content:center}.l-skyline .temp svg{margin-inline-end:26px}
+.l-skyline .cond{font-size:27px;padding-bottom:20px;border-bottom:1px solid rgba(252,194,114,.35)}
+.l-skyline .fc{margin-top:18px}.l-skyline .fc div{font-size:24px}
+.l-skyline #mChip{top:492px;left:1424px;right:auto;width:400px}
+.l-skyline .app.f{transform:translateY(-12px);border-color:#fcc272}
+.l-skyline #label.on::after{content:'';position:absolute;top:50px;left:164px;width:72px;height:7px;border-radius:4px;background:#fcc272;box-shadow:0 0 14px rgba(252,194,114,.8)}
+.lay .mvol .mbar i{background:#fcc272}.lay .mrow.cur{color:#fcc272}
+.lay.l-arch:not(.secsm) #ap{font-size:32px}.lay #weather .none{order:1;margin:0}
+.lay #credit{top:997px}.lay .tight .app img,.lay .tight .app u{top:9%;width:56%;height:56%;left:22%!important;border-radius:10px}.lay .tight .app u{font-size:32px}
