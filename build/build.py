@@ -11,7 +11,7 @@ Files outside the code bundle (js/boot.js, service/, config.xml, icon.png) reach
 If a release cannot work without such a change, raise SHELL in js/boot.js: older installs are then told to install by hand."""
 import shutil,os,re,zipfile,json,hashlib,tempfile
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));S=R+'/app';T=tempfile.mkdtemp();D=T+'/t3'
-JS=['prayer','sky','music','news','home','changes','app']
+JS=['net','prayer','sky','music','news','home','changes','app']
 sha=lambda b:hashlib.sha256(b).hexdigest()
 rd=lambda p:open(p,encoding='utf-8').read()
 def ed(f,*prs):

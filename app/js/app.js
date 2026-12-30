@@ -158,7 +158,7 @@
   }
   function drawWeather(st) {
     var L = t(), w = wx && wx.city === S.city && now() - wx.at < DAY ? wx : null;
-    if (!w) { el('weather').innerHTML = '<p class="none">' + esc(CITIES[S.city][S.lang === 'ar' ? 1 : 0]) + '<br>' + L.noWx + '</p>'; return; }
+    if (!w) { el('weather').innerHTML = '<p class="none">' + esc(CITIES[S.city][S.lang === 'ar' ? 1 : 0]) + '<br>' + (Net.up ? L.noWx : Net.short()) + '</p>'; return; }
     var k = kind(w.code), h = '<div class="temp">' + svg(IC[k === 'clear' && st.night ? 'moon' : k]) + deg(w.temp, 'b') + '</div><p class="cond">' + esc(CITIES[S.city][S.lang === 'ar' ? 1 : 0]) + (S.lang === 'ar' ? '، ' : ', ') + L.wx[k] + '</p><div class="fc">';
     w.days.filter(function (x) { return x.day >= st.day; }).slice(0, 3).forEach(function (x) {
       h += '<div>' + (x.day === st.day ? L.today : L.sd[new Date(x.day * DAY).getUTCDay()]) + svg(IC[kind(x.code)]) + '<span>' + deg(x.lo, 'i') + ' – ' + deg(x.hi, 'i') + '</span></div>'; });
@@ -217,7 +217,7 @@
     return '<div class="wxcol"><p class="wxhd"><b>' + esc(L.details) + '</b></p><div class="wxtiles">' + l.join('') + '</div></div>';
   }
   function openWx() {
-    var L = t(), w = wx && wx.city === S.city && now() - wx.at < DAY ? wx : null; if (!w) return toast(L.noWx);
+    var L = t(), w = wx && wx.city === S.city && now() - wx.at < DAY ? wx : null; if (!w) return toast(Net.up ? L.noWx : Net.msg('weather'));
     var k = kind(w.code), dd = (w.more ? w.more.days : w.days).filter(function (x) { return x.day === lastDay; })[0]; wxH = hourList(w); var say = saying(wxH, w);
     el('wxTitle').textContent = CITIES[S.city][S.lang === 'ar' ? 1 : 0] + ' · ' + L.wxTitle;
     el('wxIn').innerHTML = '<div class="wxnow">' + svg(IC[k === 'clear' && lastNight ? 'moon' : k]) + deg(w.temp, 'b') + '<div><p class="c1">' + esc(L.wx[k]) + (dd ? ' · ' + esc(fill(L.hilo, { h: Math.round(dd.hi), l: Math.round(dd.lo) })) : '') + '</p>' + (say ? '<p class="c2">' + esc(say) + '</p>' : '') + '</div></div>' +
@@ -245,7 +245,7 @@
     mode = 'news'; el('newsp').className = 'open'; pz(); newsY = 0; keepInView(el('newsBody'), box, null, 0);
     if (it.link) News.article(function (b) {
       if (tok !== newsTok || mode !== 'news') return;
-      if (!b) box.innerHTML = lead(L.noFull);
+      if (!b) box.innerHTML = lead(Net.up ? L.noFull : Net.msg('story'));
       else {
         box.innerHTML = b.paras.map(function (p) { return p.h ? '<h3>' + esc(p.t) + '</h3>' : '<p>' + esc(p.t) + '</p>'; }).join('');
         if (b.image) { var im = new Image(); im.onload = function () { if (tok !== newsTok || mode !== 'news') return; box.insertBefore(im, box.firstChild); newsScrollStep(0); }; im.src = b.image; }
@@ -303,7 +303,7 @@
 
   /* ---- data ---- */
   function get(url, ok, bad) { var x = new XMLHttpRequest(); x.open('GET', url); x.timeout = 20000; x.onload = function () { if (x.status >= 200 && x.status < 300) { try { ok(x.responseText); } catch (e) { bad(); } } else bad(); }; x.onerror = x.ontimeout = bad; x.send(); }
-  function none() { /* keep showing the last good data */ }
+  function none() { Net.check(); /* keep showing the last good data */ }
   function refresh() {
     if (window.PREVIEW_NOW) return;
     var city = S.city, c = CITIES[city];
@@ -406,10 +406,23 @@
     try { if (Music.isPlaying()) { athDucked = true; Music.pause(); } } catch (e) {}
     ath = ath || new Audio();
     ath.onended = function () { athPlaying = false; if (athDucked) { try { Music.resume(); } catch (e) {} athDucked = false; } };
-    ath.src = VOICES[S.athanVoice] ? VOICES[S.athanVoice].url : VOICES[0].url; ath.volume = 1; athPlaying = true; var p = ath.play(); if (p && p.catch) p.catch(function () { if (athPlaying) stopAthan(); });
+    var n = ++athN, u = (VOICES[S.athanVoice] || VOICES[0]).url; athPlaying = true;
+    function bad() { if (n !== athN || !athPlaying) return; stopAthan(); Net.check(function (up) { if (!up) toast(Net.msg('athan')); }); }
+    savedAthan(u, function (buf) { if (n !== athN || !athPlaying) return; if (athBlob) { URL.revokeObjectURL(athBlob); athBlob = null; } if (buf) athBlob = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
+      ath.src = athBlob || u; ath.volume = 1; ath.onerror = bad; var p = ath.play(); if (p && p.catch) p.catch(function (e) { if (!e || e.name !== 'AbortError') bad(); }); });
   }
+  /* the chosen voice is kept on the TV, so the Athan is heard at prayer time even without internet */
+  var athN = 0, athBlob = null;
+  function athDB(cb) { var done = false; function end(d) { if (!done) { done = true; cb(d); } } setTimeout(function () { end(null); }, 1500); try { var r = indexedDB.open('breakhome-athan', 1); r.onupgradeneeded = function () { r.result.createObjectStore('f'); }; r.onsuccess = function () { end(r.result); }; r.onerror = function () { end(null); }; } catch (e) { end(null); } }
+  function savedAthan(u, cb) { athDB(function (d) { if (!d) return cb(null); try { var r = d.transaction('f').objectStore('f').get(u); r.onsuccess = function () { cb(r.result || null); }; r.onerror = function () { cb(null); }; } catch (e) { cb(null); } }); }
+  function keepAthan() {
+    if (S.athan === 0 || S.athanMute || !Net.up || document.hidden) return; var u = (VOICES[S.athanVoice] || VOICES[0]).url;
+    savedAthan(u, function (b) { if (b) return; var x = new XMLHttpRequest(); x.open('GET', u); x.responseType = 'arraybuffer'; x.timeout = 120000;
+      x.onload = function () { if (x.status !== 200 || !x.response || x.response.byteLength < 50000) return; athDB(function (d) { if (!d) return; try { var s = d.transaction('f', 'readwrite').objectStore('f'); s.clear(); s.put(x.response, u); HomeKey.diag('athan', 'saved ' + x.response.byteLength); } catch (e) {} }); }; x.send(); });
+  }
+  setTimeout(keepAthan, 45000); setInterval(keepAthan, 10 * 60000);
   function voiceRows() { return VOICES.map(function (v, i) { return { n: voiceName(i), v: i === S.athanVoice ? '●' : '', go: function (d) { if (d) return; stopAthan(); S.athanVoice = i; write('settings', S); drawPanel(); fireAthan(); } }; }); }
-  function stopAthan() { if (ath) { try { ath.pause(); } catch (e) {} } athPlaying = false; if (athDucked) { try { Music.resume(); } catch (e) {} athDucked = false; } }
+  function stopAthan() { athN++; if (ath) { try { ath.pause(); } catch (e) {} } athPlaying = false; if (athDucked) { try { Music.resume(); } catch (e) {} athDucked = false; } }
   function openPray(i) {
     var L = t(); el('prayIcon').innerHTML = svg(IC.moon);
     el('prayMsg').textContent = L.isNow; el('prayName').textContent = (hijri(lastDay).m === 9 && i === 4) ? L.iftar : L.p[i];
@@ -418,7 +431,7 @@
   }
   function closePray() { el('prayp').className = ''; if (mode === 'pray') mode = el('newp').className ? 'new' : null; stopAthan(); clearTimeout(prayTO); focus = -1; mark(); }
   function prayerAlert(i) { var m = S.athan; if (m === 0 || m === 1) openPray(i); if ((m === 1 || m === 2) && !S.athanMute) fireAthan(); }
-  function applyNews() { el('news').classList.toggle('nblack', S.newsBg === 1); el('news').classList.toggle('nclear', S.newsBg === 2); try { News.config({ lang: S.lang, on: S.news, topics: S.newsTopics }); } catch (e) {} }
+  function applyNews() { Net.lang(S.lang); el('news').classList.toggle('nblack', S.newsBg === 1); el('news').classList.toggle('nclear', S.newsBg === 2); try { News.config({ lang: S.lang, on: S.news, topics: S.newsTopics }); } catch (e) {} }
 
   /* ---- settings panel ---- */
   var mode = null, sel = 0, rows = [], picking = null;
@@ -459,7 +472,7 @@
       { n: L.updAuto, v: L.updModes[UPM.indexOf(u.mode)], go: function (d) { Boot.mode(UPM[(UPM.indexOf(u.mode) + (d || 1) + 3) % 3]); drawPanel(); } },
       { n: L.pushOn, v: S.push ? L.on : L.off, go: function () { S.push = !S.push; if (S.push) pushPoll(true); changed(); } }].concat(S.push ? [
       { n: L.pushEvery, v: fill(S.pushMin > 10 ? L.mins15 : L.mins, { n: S.pushMin }), go: function (d) { S.pushMin = PUSHM[(PUSHM.indexOf(S.pushMin) + (d || 1) + 3) % 3]; changed(); } }] : [], [
-      { n: L.updNow, v: st || wait || L.updLast + ' ' + updWhen(u.last), go: function (d) { if (d || st) return; Boot.check(true, function (r) { toast(r === 'latest' ? fill(L.updNone, { v: Boot.info().v }) : r === 'ready' ? L.updSoon : r === 'hand' ? fill(L.updHand, { v: Boot.info().found.v, p: u.page }) : r === 'offline' ? L.updOff : L.updErr); }); } },
+      { n: L.updNow, v: st || wait || L.updLast + ' ' + updWhen(u.last), go: function (d) { if (d || st) return; Boot.check(true, function (r) { if (r === 'offline') return Net.check(function (up) { toast(up ? L.updOff : Net.msg('updates')); }); toast(r === 'latest' ? fill(L.updNone, { v: Boot.info().v }) : r === 'ready' ? L.updSoon : r === 'hand' ? fill(L.updHand, { v: Boot.info().found.v, p: u.page }) : r === 'offline' ? L.updOff : L.updErr); }); } },
       { n: L.updVer, v: u.v, go: function (d) { if (d) return; if (u.found) toast(fill(L.updHand, { v: u.found.v, p: u.page })); else openNew(CHANGES.slice(0, 3), true); } }]);
   }
   /* "Pushed" updates: GitHub cannot call a TV, so the TV asks often: at start, on coming back to Break Home, and every few minutes.
@@ -662,6 +675,7 @@
   document.addEventListener('visibilitychange', function () { try { if (document.hidden) { if (athPlaying) closePray(); hushed = Music.isPlaying(); if (hushed) Music.pause(); } else if (hushed) { hushed = false; Music.resume(); } } catch (e) {} });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { focus = -1; draw(); mark(); refresh(); loadApps(); awake(); applyNews(); } });
 
+  Net.on(function (up) { draw(); if (up) refresh(); if (mode === 'upd') drawPanel(); });
   if (window.PREVIEW_WX) wx = window.PREVIEW_WX;
   try { Music.lang(S.lang); } catch (e) {}
   HomeKey.set(S.homeKey); ready = true; setupRotate(); drawApps(); draw(); awake(); applyNews();

@@ -22,7 +22,7 @@
   var PER = 8, DAY = 86400000;
   var lang = 'en', on = false, topics = [], items = [], cur = 0, focused = false, pool = [], extra = {}, poolLang = '', poolAt = 0, job = 0;
 
-  function get(u, ok, bad) { var x = new XMLHttpRequest(); x.open('GET', u); x.timeout = 20000; x.onload = function () { if (x.status >= 200 && x.status < 300) ok(x.responseText); else bad(); }; x.onerror = x.ontimeout = bad; x.send(); }
+  function get(u, ok, bad) { var x = new XMLHttpRequest(); x.open('GET', u); x.timeout = 20000; x.onload = function () { if (x.status >= 200 && x.status < 300) ok(x.responseText); else bad(); }; x.onerror = x.ontimeout = function () { bad(); if (Net.up) Net.check(); }; x.send(); }
   function tx(n, tag) { var e = n.getElementsByTagName(tag)[0]; return e ? e.textContent.trim() : ''; }
   function plain(h) { if (!h) return ''; var d = new DOMParser().parseFromString(h, 'text/html'); return (d.body.textContent || '').replace(/\s+/g, ' ').trim(); }
   function tagsOf(cat, link, title) {
@@ -95,7 +95,8 @@
     el('newsTrack').innerHTML = '<span class="one" dir="' + (ar ? 'rtl' : 'ltr') + '"><span class="nav">' + (ar ? '▶' : '◀') + '</span>' + pill(x.topic) + '<span class="ht">' + esc(x.it.title) + '</span><span class="cnt">' + (cur + 1) + '/' + items.length + '</span><span class="nav">' + (ar ? '◀' : '▶') + '</span></span>';
   }
   function show() {
-    var n = el('news'), vis = on && items.length; n.style.display = vis ? 'block' : 'none'; n.classList.toggle('focus', !!vis && focused);
+    var n = el('news'), vis = on && items.length, no = on && topics.length && !items.length && !Net.up; n.style.display = vis ? 'block' : 'none'; n.classList.toggle('focus', !!vis && focused);
+    if (no) { n.style.display = 'block'; el('newsTrack').innerHTML = ''; } el('newsOff').textContent = no ? Net.msg('news') : '';
     if (vis) { if (focused) renderOne(); else buildTicker(); }
   }
 
@@ -116,6 +117,8 @@
     if (it.body || !it.link) return cb(it.body || null);
     get(it.link, function (h) { var b = null; try { b = extract(h); } catch (e) {} if (b && b.paras.length) it.body = b; cb(it.body || null); }, function () { cb(null); });
   }
+
+  Net.on(function (up) { if (up && on) update(true); else show(); });
 
   window.News = {
     config: function (o) { var same = lang === o.lang && on === !!o.on && topics.join() === (o.topics || []).join(); lang = o.lang || lang; on = !!o.on; topics = (o.topics || []).slice(); if (same && items.length && Date.now() - poolAt < 14 * 60000) return; update(); },

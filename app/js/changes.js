@@ -2,6 +2,21 @@
    The part after "=" is plain JSON. */
 window.CHANGES = [
  {
+  "v": "2.12.0",
+  "en": [
+   "Without internet, the clock, prayer times, sources, apps and settings keep working.",
+   "Weather, audio, news and updates now say so when there is no internet, and return by themselves.",
+   "Your Athan voice is saved on the TV, so it also plays without internet.",
+   "To let the TV open Break Home with no internet, install this version by hand once."
+  ],
+  "ar": [
+   "من دون إنترنت، تستمر الساعة ومواقيت الصلاة والمصادر والتطبيقات والإعدادات في العمل.",
+   "يظهر تنبيه عندما لا يتوفر الطقس أو الصوت أو الأخبار أو التحديثات لعدم وجود إنترنت، وتعود وحدها عند رجوعه.",
+   "يُحفظ صوت الأذان الذي اخترته على التلفزيون، فيعمل من دون إنترنت أيضًا.",
+   "لكي يفتح التلفزيون Break Home من دون إنترنت، ثبّت هذا الإصدار يدويًا مرة واحدة."
+  ]
+ },
+ {
   "v": "2.11.0",
   "en": [
    "Updates can now be pushed to this TV. Turn this on or off in Settings > Updates.",

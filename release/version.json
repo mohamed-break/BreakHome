@@ -1,16 +1,16 @@
 {
- "v": "2.11.0",
+ "v": "2.12.0",
  "shell": 1,
  "notes": {
-  "en": "Updates can now be pushed to this TV. Turn this on or off in Settings > Updates. Choose how often the TV looks for a new version: every 5, 10 or 15 minutes. After each update, this window shows what is new.",
-  "ar": "يمكن الآن إرسال التحديثات إلى هذا التلفزيون مباشرة. يمكنك تفعيل ذلك أو إيقافه من الإعدادات > التحديثات. اختر كل كم دقيقة يبحث التلفزيون عن إصدار جديد: 5 أو 10 أو 15. بعد كل تحديث تعرض هذه النافذة أهم الجديد."
+  "en": "Without internet, the clock, prayer times, sources, apps and settings keep working. Weather, audio, news and updates now say so when there is no internet, and return by themselves. Your Athan voice is saved on the TV, so it also plays without internet. To let the TV open Break Home with no internet, install this version by hand once.",
+  "ar": "من دون إنترنت، تستمر الساعة ومواقيت الصلاة والمصادر والتطبيقات والإعدادات في العمل. يظهر تنبيه عندما لا يتوفر الطقس أو الصوت أو الأخبار أو التحديثات لعدم وجود إنترنت، وتعود وحدها عند رجوعه. يُحفظ صوت الأذان الذي اخترته على التلفزيون، فيعمل من دون إنترنت أيضًا. لكي يفتح التلفزيون Break Home من دون إنترنت، ثبّت هذا الإصدار يدويًا مرة واحدة."
  },
  "ed": {
   "t5": {
    "code": {
-    "u": "release/2.11.0/t5.json",
-    "sha": "7e86fb3f63b705449fec15a488160352daca52fdb26d7ab335a7b674e6040e7c",
-    "size": 197732
+    "u": "release/2.12.0/t5.json",
+    "sha": "54721ad1557580c991ae4bed44d6d3ff9eafa3a4d6716f9334fc1515b4a04e0a",
+    "size": 204895
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",
@@ -53,9 +53,9 @@
   },
   "t3": {
    "code": {
-    "u": "release/2.11.0/t3.json",
-    "sha": "94a35e667619f32229d4954a828ac6d050464d477a82e99fa926cf3543c82fe0",
-    "size": 197893
+    "u": "release/2.12.0/t3.json",
+    "sha": "ef6ffa7fb847c4ef9c30f8c061c6afe47f9e2f0b1fb47f97bc06a286b6c2d845",
+    "size": 205056
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",

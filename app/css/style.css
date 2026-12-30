@@ -237,6 +237,7 @@ html[lang=ar] #newsTrack{animation-name:marqR}
 #news.focus #newsTrack{position:relative;animation:none;transform:none;width:100%;justify-content:center}
 @keyframes marqL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes marqR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+#newsOff{position:absolute;top:0;left:0;width:1920px;margin:0;line-height:56px;font-size:26px;text-align:center;color:#fff}
 #news .seg{display:inline-flex;align-items:center}
 #news .hl{display:inline-flex;align-items:center;font-size:26px;color:#fff;padding:0 6px}
 #news .sec{font-size:19px;font-weight:700;color:#fff;padding:3px 12px;border-radius:9px;margin-inline-end:12px;white-space:nowrap}
@@ -403,7 +404,7 @@ html[lang=ar] #newsTrack{animation-name:marqR}
 .l-skyline #mChip{top:492px;left:1424px;right:auto;width:400px}
 .l-skyline .app.f{transform:translateY(-12px);border-color:#fcc272}
 .l-skyline #label.on::after{content:'';position:absolute;top:50px;left:164px;width:72px;height:7px;border-radius:4px;background:#fcc272;box-shadow:0 0 14px rgba(252,194,114,.8)}
-.lay .mvol .mbar i{background:#fcc272}.lay .mrow.cur{color:#fcc272}
+.lay .mvol .mbar i{background:#fcc272}.lay .mrow.cur{color:#fcc272}.lay .mrow.cur.f{color:#101a36;text-shadow:none}
 .lay.l-arch:not(.secsm) #ap{font-size:32px}.lay #weather .none{order:1;margin:0}
 .lay #credit{top:997px}.lay .tight .app img,.lay .tight .app u{top:9%;width:56%;height:56%;left:22%!important;border-radius:10px}.lay .tight .app u{font-size:32px}
 

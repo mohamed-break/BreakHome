@@ -45,7 +45,9 @@
       try { p.setDisplayRect(0, 0, 1, 1); } catch (e) {}
       p.prepareAsync(function () { if (!av || !want) return; try { p.play(); HomeKey.diag('av', 'playing'); setState('play'); } catch (e) { no(e); } }, no); } catch (e) { no(e); }
   }
-  function failed() { if (!cur || !want) return; if (cur.hls && !av && !cur.usedAv && window.webapis && webapis.avplay) { cur.usedAv = true; return avLoad(cur.url); } avStop(); if (cur.alt && !cur.usedAlt) { cur.usedAlt = true; load(cur.alt); return; } want = false; setState('bad'); toast(t().off); }
+  /* no connection: say so at once instead of trying the other ways to play */
+  function down() { avStop(); want = false; setState('bad'); if (au) au.pause(); toast(Net.msg('audio')); }
+  function failed() { if (!cur || !want) return; if (!Net.up) return down(); if (cur.hls && !av && !cur.usedAv && window.webapis && webapis.avplay) { cur.usedAv = true; return avLoad(cur.url); } avStop(); if (cur.alt && !cur.usedAlt) { cur.usedAlt = true; load(cur.alt); return; } var c = cur; Net.check(function (up) { if (cur !== c || !want) return; if (!up) return down(); want = false; setState('bad'); toast(t().off); }); }
   function audio() {
     if (au) return au; au = new Audio();
     au.addEventListener('playing', function () { if (want) setState('play'); });
@@ -54,7 +56,7 @@
     au.addEventListener('ended', function () { if (!cur) return; if (cur.kind !== 'surah') return load(cur.url); if (repeat) playAt(cur.reciter, cur.idx); else next(); });
     au.addEventListener('error', failed); return au;
   }
-  function load(u) { avStop(); var a = audio(); want = true; a.src = u; a.volume = vol / 100; setState('conn'); var p = a.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotSupportedError') failed(); }); }
+  function load(u) { avStop(); var a = audio(); want = true; a.src = u; a.volume = vol / 100; setState('conn'); var c = cur; Net.check(function (up) { if (!up && cur === c && want && state === 'conn') down(); }); var p = a.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotSupportedError') failed(); }); }
   function pause() { want = false; avStop(); if (au) au.pause(); setState('pause'); }
   function resume() { if (!cur) return; want = true; if (state === 'bad' || cur.kind !== 'surah') { cur.usedAlt = cur.usedAv = false; return load(cur.url); } setState('conn'); var p = au.play(); if (p && p.catch) p.catch(function () {}); }   /* a live station rejoins the live point */
   function playUrl(url, label, c) { cur = c; cur.name = label; cur.url = url; load(url); }
@@ -64,7 +66,7 @@
 
   /* ---- data ---- : a failed load leaves the list empty so OK can try again */
   var bad = false, gen = 0;
-  function fetchList(url, ok) { var g = ++gen; busy = true; bad = false; render(); get(url, function (j) { if (g !== gen) return; ok(j); }, function () { if (g !== gen) return; busy = false; bad = true; render(); }); }
+  function fetchList(url, ok) { var g = ++gen; busy = true; bad = false; render(); get(url, function (j) { if (g !== gen) return; ok(j); }, function () { if (g !== gen) return; busy = false; bad = true; render(); Net.check(function (up) { render(); if (!up) toast(Net.msg('audio')); }); }); }
   function loadReciters() {
     if (reciters && suwar) { busy = bad = false; return render(); } var l = '?language=' + (lng === 'ar' ? 'ar' : 'eng');
     fetchList(API + '/suwar' + l, function (j) { suwar = {}; (j.suwar || []).forEach(function (s) { suwar[s.id] = s.name; });
@@ -86,7 +88,7 @@
       r.push({ label: L.radN, nav: 1, act: function () { push('radios'); loadRadios(); } });
       RADIOS.forEach(function (m, i) { station(RADIOS, i); });
     } else if (busy) r.push({ label: L.load, act: function () {} });
-    else if (bad) r.push({ label: L.retry, act: view === 'radios' ? loadRadios : loadReciters });
+    else if (bad) r.push({ label: Net.up ? L.retry : Net.short() + (lng === 'ar' ? ' — OK للمحاولة مجددًا' : ' — OK tries again'), act: view === 'radios' ? loadRadios : loadReciters });
     else if (view === 'reciters') (reciters || []).forEach(function (rc) { r.push({ label: rc.name, nav: 1, act: function () { curReciter = rc; push('surahs'); if (isSurah() && cur.reciter.server === rc.server) sel = cur.idx; render(); } }); });
     else if (view === 'surahs' && curReciter) curReciter.surahs.forEach(function (n, i) { var on = isSurah() && cur.reciter.server === curReciter.server && cur.idx === i; r.push({ label: n + '. ' + surahName(n), on: on, act: function () { if (on) toggle(); else playAt(curReciter, i); } }); });
     else if (view === 'radios') (radios || []).forEach(function (x, i) { station(radios, i); });
@@ -114,7 +116,7 @@
 
   /* ---- paint ---- */
   function render() { if (el('mp').className.indexOf('open') >= 0) paint(); }
-  function status() { var L = t(); return state === 'conn' ? L.conn : state === 'bad' ? L.bad : state === 'play' ? L.vol + ' ' + vol + '%' : L.again; }
+  function status() { var L = t(); return state === 'conn' ? L.conn : state === 'bad' ? (Net.up ? L.bad : Net.short()) : state === 'play' ? L.vol + ' ' + vol + '%' : L.again; }
   function paint() {
     var s = cur, surah = isSurah();
     el('mChipInfo').innerHTML = s ? '<p class="mct"><span class="mctx">' + esc(s.name) + '</span></p><p class="mcs">' + status() + '</p>' : '';
@@ -130,7 +132,7 @@
     el('mChip').classList.toggle('playing', playing);     /* keep the 'mf' focus class intact */
     rollTitle();
     if (el('mp').className.indexOf('open') < 0) return;
-    el('mTitle').textContent = title(); el('mSub').textContent = view === 'root' ? t().sub : ''; el('mHint').textContent = back.length ? t().hint : t().hintTop;
+    el('mTitle').textContent = title(); el('mSub').textContent = !Net.up ? Net.msg('audio') : view === 'root' ? t().sub : ''; el('mHint').textContent = back.length ? t().hint : t().hintTop;
     var R = rows(); if (sel >= R.length) sel = Math.max(0, R.length - 1);
     el('mList').innerHTML = R.map(function (x, i) { return '<div class="mrow' + (i === sel ? ' f' : '') + (x.on ? ' cur' : '') + '" data-i="' + i + '"><span>' + esc(x.label) + '</span><em>' + (x.on ? (state === 'conn' ? '…' : state === 'bad' ? '!' : playing ? PAUSE : PLAY) : x.nav ? (lng === 'ar' ? '‹' : '›') : '') + '</em></div>'; }).join('');
     el('mNow').innerHTML = '<p class="mnl">' + t().now + '</p><p class="mnt">' + (s ? esc(s.name) + '<small>' + (state === 'play' ? '' : status()) + '</small>' : t().none) + '</p><div class="mvol"><span>' + t().vol + '</span><div class="mbar"><i style="width:' + vol + '%"></i></div><b>' + vol + '%</b></div>';
@@ -170,6 +172,7 @@
     go('audio', function () { go('video'); });
   } catch (e) {} }, 8000);
 
+  Net.on(function (up) { if (up && bad && view !== 'root') (view === 'radios' ? loadRadios : loadReciters)(); paint(); });
   window.Music = { open: open, close: close, move: move, select: selectRow, back: appBack, toggle: toggle, next: next, prev: prev, vol: setVol, lang: setLang, playing: function () { return !!cur; },
     isSurah: isSurah, repeat: toggleRepeat, chipFocus: chipFocus, chipMove: chipMove, chipOK: chipOK,
     isPlaying: function () { return playing; }, pause: function () { if (cur && playing) pause(); }, resume: function () { if (cur && !playing) resume(); } };
