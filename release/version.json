@@ -1,16 +1,16 @@
 {
- "v": "2.8.0",
+ "v": "2.8.1",
  "shell": 1,
  "notes": {
-  "en": "Break Home now updates itself.",
-  "ar": "أصبح Break Home يحدّث نفسه تلقائيًا."
+  "en": "The Updates screen now says when automatic updates are off.",
+  "ar": "شاشة التحديثات توضح الآن عندما يكون التحديث التلقائي متوقفًا."
  },
  "ed": {
   "t5": {
    "code": {
-    "u": "release/2.8.0/t5.json",
-    "sha": "6d65690e343cf22ce4a34dcf69fc3e2388ee84f356149c616a6eb8165cde57fd",
-    "size": 170977
+    "u": "release/2.8.1/t5.json",
+    "sha": "180320ec50a2836018a634eae5f69644575304c749d0836e2d8a7b63429f92b5",
+    "size": 171241
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",
@@ -50,9 +50,9 @@
   },
   "t3": {
    "code": {
-    "u": "release/2.8.0/t3.json",
-    "sha": "b1e19303829003c765fa581c637afb1522ed965533ea0b3631df6b2b49416e09",
-    "size": 171132
+    "u": "release/2.8.1/t3.json",
+    "sha": "b1497e2403a3bcde7f0a263aedaa40bc8eeec718759d1d8f0e94a337808697b7",
+    "size": 171396
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",
