@@ -2,6 +2,19 @@
    The part after "=" is plain JSON. */
 window.CHANGES = [
  {
+  "v": "2.13.0",
+  "en": [
+   "Arch, Window and Skyline have a new look: glass panels, gold light and sharper pictures.",
+   "New cards: Qibla direction, live TV and sources, hadith of the day, air quality and latest news. Press Up from the apps to reach them.",
+   "Settings > Updates shows when the TV last looked for a pushed update, and the last one it received."
+  ],
+  "ar": [
+   "مظهر جديد لتصاميم القوس والنافذة والأفق: لوحات زجاجية وإضاءة ذهبية وصور أوضح.",
+   "بطاقات جديدة: اتجاه القبلة، والتلفزيون والمصادر، وحديث اليوم، وجودة الهواء، وآخر الأخبار. اضغط للأعلى من شريط التطبيقات للوصول إليها.",
+   "تعرض الإعدادات > التحديثات وقت آخر بحث عن تحديث مرسل، وآخر تحديث مرسل وصل إلى التلفزيون."
+  ]
+ },
+ {
   "v": "2.12.0",
   "en": [
    "Without internet, the clock, prayer times, sources, apps and settings keep working.",

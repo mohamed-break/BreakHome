@@ -1,16 +1,16 @@
 {
- "v": "2.12.0",
+ "v": "2.13.0",
  "shell": 1,
  "notes": {
-  "en": "Without internet, the clock, prayer times, sources, apps and settings keep working. Weather, audio, news and updates now say so when there is no internet, and return by themselves. Your Athan voice is saved on the TV, so it also plays without internet. To let the TV open Break Home with no internet, install this version by hand once.",
-  "ar": "من دون إنترنت، تستمر الساعة ومواقيت الصلاة والمصادر والتطبيقات والإعدادات في العمل. يظهر تنبيه عندما لا يتوفر الطقس أو الصوت أو الأخبار أو التحديثات لعدم وجود إنترنت، وتعود وحدها عند رجوعه. يُحفظ صوت الأذان الذي اخترته على التلفزيون، فيعمل من دون إنترنت أيضًا. لكي يفتح التلفزيون Break Home من دون إنترنت، ثبّت هذا الإصدار يدويًا مرة واحدة."
+  "en": "Arch, Window and Skyline have a new look: glass panels, gold light and sharper pictures. New cards: Qibla direction, live TV and sources, hadith of the day, air quality and latest news. Press Up from the apps to reach them. Settings > Updates shows when the TV last looked for a pushed update, and the last one it received.",
+  "ar": "مظهر جديد لتصاميم القوس والنافذة والأفق: لوحات زجاجية وإضاءة ذهبية وصور أوضح. بطاقات جديدة: اتجاه القبلة، والتلفزيون والمصادر، وحديث اليوم، وجودة الهواء، وآخر الأخبار. اضغط للأعلى من شريط التطبيقات للوصول إليها. تعرض الإعدادات > التحديثات وقت آخر بحث عن تحديث مرسل، وآخر تحديث مرسل وصل إلى التلفزيون."
  },
  "ed": {
   "t5": {
    "code": {
-    "u": "release/2.12.0/t5.json",
-    "sha": "54721ad1557580c991ae4bed44d6d3ff9eafa3a4d6716f9334fc1515b4a04e0a",
-    "size": 204895
+    "u": "release/2.13.0/t5.json",
+    "sha": "8f062a45e29d0ce9999e6792734c8573fecb61ba6a5441814664fd5f3bce8c27",
+    "size": 238234
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",
@@ -25,37 +25,38 @@
     "fonts/arabic-600.woff2": "16734a5adb27b0f363e566cbbeacec480da0dc0baa19c8f0053251c2e2bc0eac",
     "fonts/latin-300.woff2": "dde6d3b23792b89c365f557d8af5fac776118517e1aa20921a3e0ed67b1d7ef8",
     "fonts/arabic-300.woff2": "441410df8013ca6c9a732c0497bb65aa6c9fc4abeb917b907a38fabe44263e2c",
-    "photos/kingdom-night-day.jpg": "a1cd58ec5931db8a2b03232057449d34de9d7b5a1d9f095706c60144016c55b6",
+    "photos/kingdom-night-day.jpg": "043db79fd0d10cd29a9b0e048442670378bdda9fb98956f4b12d5a721deedf86",
     "photos/turaif-dusk.jpg": "423d25db83f4bce45ccaf0def554c496579baa4a00155c9262e20fca0b69489a",
-    "photos/kingdom-night-dusk.jpg": "6e30773031dba3d1caefc4ece40b082d087451fa346f98e871bd9640c96f16db",
+    "photos/kingdom-night-dusk.jpg": "5c1e9a571905a806865f9aa17af4c2cb4e1aaf3f38f77f0fa089a23245c90b2e",
     "photos/skyline-night.jpg": "db6039a3c6b55aa48c7534deb366cdb9a8cf84737d3ceb527419ce9681acbb95",
     "photos/sunset-dusk.jpg": "09632f485f6acf25cf333a36b66881c38241bba7e01a967953c7b0166216991f",
-    "photos/najdi-night.jpg": "2e47ac1467d5dcada303ac8e733e774631c45feba5d111dffe03b02bd888608d",
-    "photos/dunes-night.jpg": "9867f33c1e6912a54c31560ae0dbcb921542b30e420bcdc9b83a730fbf3e8188",
+    "photos/najdi-night.jpg": "87015528f0804b626d2aa6a0b3de71e254d8515b9b1a17c0aa37010b25593cae",
+    "photos/dunes-night.jpg": "ca3d6e42f0e69fbbcf47e4b7ef6c0b25a16258534de034cbae9f3347cf7d5c90",
     "photos/skyline-day.jpg": "3a3e9f91b764f24783d1c87cb3381679ffb722dd8736b136b20598e90177b157",
-    "photos/dunes-dusk.jpg": "6c5650238144eda1faf1c825ddbec1347a6e98be43bd581f0709602e88c4abf2",
-    "photos/kafd-plaza-day.jpg": "36826f4a3845b55fd16273331551bd1778e8e59670e65534aa1bc270f14d2307",
-    "photos/kafd-plaza-dusk.jpg": "de3ea9802cddbfbdadf8c36b7d7e9adea94382140ab81711cbb1726c72dc3409",
-    "photos/kingdom-night-night.jpg": "b9a16246356d37d6b73c618e5677658689892668fb12299cfda9491fe2ce5f54",
+    "photos/dunes-dusk.jpg": "5cd2ea6c86939c04c942e9c26c5d1643adc065fec3de943f401388f9d22d5ec7",
+    "photos/kafd-plaza-day.jpg": "f8493d013cd20f642ba25158ccb42c6fe95cdaa74d96c8eb2a2107aa5fcfcc33",
+    "photos/kafd-plaza-dusk.jpg": "18ed48cc6018fc4411fa022bac3b5a71b0564946655b9997fe7ebc1116410b99",
+    "photos/kingdom-night-night.jpg": "3e9baac594f6ebcea3fdce3c2e0f49d53bce28f99b947825ef9d7a1d1262e2cd",
+    "photos/lay-frame.jpg": "24731ea8a4b41874ae9901e42d9da30a4eda5ecec0716c8ad1153036270bb2bc",
     "photos/skyline-dusk.jpg": "584a7597b02c782ee7179fb4ff8bb6a0b91fa19b166c987f67b217b8eaa02783",
-    "photos/lay-arch.jpg": "7fe1a75b62c5f0a5b534dfa46ee5fb76cb7b74b60216ade940b633df16331f48",
-    "photos/najdi-day.jpg": "19a8f5db648d8aa46a337ebc3a7d51a233f679959869c766ecea29b2303537fd",
-    "photos/dunes-day.jpg": "1861f19eb6e9728f38ed86e18f297e0687ad1cd9ffdc83f1616c406d43e429a3",
-    "photos/lay-skyline.jpg": "de1aac38a6051380a81b2237d1781ea8ccbf37fbfc358c74bfccf3830695f8b5",
-    "photos/lay-window.jpg": "ffbcad0e693570e8a326133f53a0cd3308d7786cf6dbaf78059c5ab7d94b0f18",
-    "photos/kafd-plaza-night.jpg": "8d75dc4edb267b641156ece37877fb533f5b8f6163eacf8810a706f56f6dc7eb",
+    "photos/lay-arch.jpg": "7a2d9d98f3f97a0b99973097ea11cdd2110f7d119dcf9bf5d7215c0d67ea4154",
+    "photos/najdi-day.jpg": "eeb2f085b702d12dcef549f25734ed2aed740d1ec5a3b84e5a2eb892f8b68658",
+    "photos/dunes-day.jpg": "ef4d8bac4ac348986486170821ace8fae212b6a69c078cd94e8931ee7917ac92",
+    "photos/lay-skyline.jpg": "65e28ff9184b77445e433c22361e87c5ed81c424935fb75a34fdf9e37f731652",
+    "photos/lay-window.jpg": "aef5083202859ad6102110f48508e7201ddd466b005b71116f35152c9e213ce0",
+    "photos/kafd-plaza-night.jpg": "c601600c89e7288a263b0491a9537d787c6a09e56d120d451a47f17d6b2e3734",
     "photos/sunset-day.jpg": "62418f4131e6f288973a4a8c94e318b6049391f7865081cccf65ba0ebb853221",
     "photos/sunset-night.jpg": "14b9cb9c0809bf17ddb61b0a3ba74ed06a20f271e2cdf5f0b0b10c5b4216b698",
     "photos/turaif-night.jpg": "ac0a1d4acd3d8781078946c68bdded37f53c8a9891162375e701b606f9697858",
     "photos/turaif-day.jpg": "fae472a2b10a127d825d9ee043332f9ec2cfbac08167d2bba582493767982ab3",
-    "photos/najdi-dusk.jpg": "03760802085573340829bc9652c503af9d14ecb30ebe35295745c650b3932e76"
+    "photos/najdi-dusk.jpg": "23e64d1dfc6bb9a75f21e53ef80d49a550d6a6f85b7f360372b35774f9564197"
    }
   },
   "t3": {
    "code": {
-    "u": "release/2.12.0/t3.json",
-    "sha": "ef6ffa7fb847c4ef9c30f8c061c6afe47f9e2f0b1fb47f97bc06a286b6c2d845",
-    "size": 205056
+    "u": "release/2.13.0/t3.json",
+    "sha": "7d51814484006879115a4c363c3009db99b943bfff8000ee6c3a7196fff36587",
+    "size": 238415
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",
@@ -70,30 +71,31 @@
     "fonts/arabic-600.woff2": "16734a5adb27b0f363e566cbbeacec480da0dc0baa19c8f0053251c2e2bc0eac",
     "fonts/latin-300.woff2": "dde6d3b23792b89c365f557d8af5fac776118517e1aa20921a3e0ed67b1d7ef8",
     "fonts/arabic-300.woff2": "441410df8013ca6c9a732c0497bb65aa6c9fc4abeb917b907a38fabe44263e2c",
-    "photos/kingdom-night-day.jpg": "a1cd58ec5931db8a2b03232057449d34de9d7b5a1d9f095706c60144016c55b6",
+    "photos/kingdom-night-day.jpg": "043db79fd0d10cd29a9b0e048442670378bdda9fb98956f4b12d5a721deedf86",
     "photos/turaif-dusk.jpg": "423d25db83f4bce45ccaf0def554c496579baa4a00155c9262e20fca0b69489a",
-    "photos/kingdom-night-dusk.jpg": "6e30773031dba3d1caefc4ece40b082d087451fa346f98e871bd9640c96f16db",
+    "photos/kingdom-night-dusk.jpg": "5c1e9a571905a806865f9aa17af4c2cb4e1aaf3f38f77f0fa089a23245c90b2e",
     "photos/skyline-night.jpg": "db6039a3c6b55aa48c7534deb366cdb9a8cf84737d3ceb527419ce9681acbb95",
     "photos/sunset-dusk.jpg": "09632f485f6acf25cf333a36b66881c38241bba7e01a967953c7b0166216991f",
-    "photos/najdi-night.jpg": "2e47ac1467d5dcada303ac8e733e774631c45feba5d111dffe03b02bd888608d",
-    "photos/dunes-night.jpg": "9867f33c1e6912a54c31560ae0dbcb921542b30e420bcdc9b83a730fbf3e8188",
+    "photos/najdi-night.jpg": "87015528f0804b626d2aa6a0b3de71e254d8515b9b1a17c0aa37010b25593cae",
+    "photos/dunes-night.jpg": "ca3d6e42f0e69fbbcf47e4b7ef6c0b25a16258534de034cbae9f3347cf7d5c90",
     "photos/skyline-day.jpg": "3a3e9f91b764f24783d1c87cb3381679ffb722dd8736b136b20598e90177b157",
-    "photos/dunes-dusk.jpg": "6c5650238144eda1faf1c825ddbec1347a6e98be43bd581f0709602e88c4abf2",
-    "photos/kafd-plaza-day.jpg": "36826f4a3845b55fd16273331551bd1778e8e59670e65534aa1bc270f14d2307",
-    "photos/kafd-plaza-dusk.jpg": "de3ea9802cddbfbdadf8c36b7d7e9adea94382140ab81711cbb1726c72dc3409",
-    "photos/kingdom-night-night.jpg": "b9a16246356d37d6b73c618e5677658689892668fb12299cfda9491fe2ce5f54",
+    "photos/dunes-dusk.jpg": "5cd2ea6c86939c04c942e9c26c5d1643adc065fec3de943f401388f9d22d5ec7",
+    "photos/kafd-plaza-day.jpg": "f8493d013cd20f642ba25158ccb42c6fe95cdaa74d96c8eb2a2107aa5fcfcc33",
+    "photos/kafd-plaza-dusk.jpg": "18ed48cc6018fc4411fa022bac3b5a71b0564946655b9997fe7ebc1116410b99",
+    "photos/kingdom-night-night.jpg": "3e9baac594f6ebcea3fdce3c2e0f49d53bce28f99b947825ef9d7a1d1262e2cd",
+    "photos/lay-frame.jpg": "24731ea8a4b41874ae9901e42d9da30a4eda5ecec0716c8ad1153036270bb2bc",
     "photos/skyline-dusk.jpg": "584a7597b02c782ee7179fb4ff8bb6a0b91fa19b166c987f67b217b8eaa02783",
-    "photos/lay-arch.jpg": "7fe1a75b62c5f0a5b534dfa46ee5fb76cb7b74b60216ade940b633df16331f48",
-    "photos/najdi-day.jpg": "19a8f5db648d8aa46a337ebc3a7d51a233f679959869c766ecea29b2303537fd",
-    "photos/dunes-day.jpg": "1861f19eb6e9728f38ed86e18f297e0687ad1cd9ffdc83f1616c406d43e429a3",
-    "photos/lay-skyline.jpg": "de1aac38a6051380a81b2237d1781ea8ccbf37fbfc358c74bfccf3830695f8b5",
-    "photos/lay-window.jpg": "ffbcad0e693570e8a326133f53a0cd3308d7786cf6dbaf78059c5ab7d94b0f18",
-    "photos/kafd-plaza-night.jpg": "8d75dc4edb267b641156ece37877fb533f5b8f6163eacf8810a706f56f6dc7eb",
+    "photos/lay-arch.jpg": "7a2d9d98f3f97a0b99973097ea11cdd2110f7d119dcf9bf5d7215c0d67ea4154",
+    "photos/najdi-day.jpg": "eeb2f085b702d12dcef549f25734ed2aed740d1ec5a3b84e5a2eb892f8b68658",
+    "photos/dunes-day.jpg": "ef4d8bac4ac348986486170821ace8fae212b6a69c078cd94e8931ee7917ac92",
+    "photos/lay-skyline.jpg": "65e28ff9184b77445e433c22361e87c5ed81c424935fb75a34fdf9e37f731652",
+    "photos/lay-window.jpg": "aef5083202859ad6102110f48508e7201ddd466b005b71116f35152c9e213ce0",
+    "photos/kafd-plaza-night.jpg": "c601600c89e7288a263b0491a9537d787c6a09e56d120d451a47f17d6b2e3734",
     "photos/sunset-day.jpg": "62418f4131e6f288973a4a8c94e318b6049391f7865081cccf65ba0ebb853221",
     "photos/sunset-night.jpg": "14b9cb9c0809bf17ddb61b0a3ba74ed06a20f271e2cdf5f0b0b10c5b4216b698",
     "photos/turaif-night.jpg": "ac0a1d4acd3d8781078946c68bdded37f53c8a9891162375e701b606f9697858",
     "photos/turaif-day.jpg": "fae472a2b10a127d825d9ee043332f9ec2cfbac08167d2bba582493767982ab3",
-    "photos/najdi-dusk.jpg": "03760802085573340829bc9652c503af9d14ecb30ebe35295745c650b3932e76"
+    "photos/najdi-dusk.jpg": "23e64d1dfc6bb9a75f21e53ef80d49a550d6a6f85b7f360372b35774f9564197"
    }
   }
  }

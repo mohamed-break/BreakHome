@@ -103,8 +103,9 @@
   var PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4.5" height="14"/><rect x="13.5" y="5" width="4.5" height="14"/></svg>';
   var PREV = '<svg viewBox="0 0 24 24"><path d="M7 6h2.2v12H7zM20 6v12l-9-6z"/></svg>', NEXT = '<svg viewBox="0 0 24 24"><path d="M14.8 6H17v12h-2.2zM4 6l9 6-9 6z"/></svg>', REP = '<svg viewBox="0 0 24 24"><path d="M7 7h9v2.6l3.6-3.6L16 2.4V5H5v6h2zm10 10H8v-2.6L4.4 18 8 21.6V19h11v-6h-2z"/></svg>';
   /* widget controls: [prev, play/pause, next, repeat] in chapter mode, just [play/pause] otherwise */
-  function chipBtns() { return isSurah() ? [prev, toggle, next, toggleRepeat] : [toggle]; }
-  function chipFocus(on) { on = !!on; if (on === chipOn) return; chipOn = on; if (on) chipCur = isSurah() ? 1 : 0; paint(); }   /* a repaint must not move the cursor */
+  function wide() { return document.documentElement.classList.contains('lay'); }   /* these layouts also step between stations */
+  function chipBtns() { return isSurah() ? [prev, toggle, next, toggleRepeat] : wide() && cur ? [prev, toggle, next] : [toggle]; }
+  function chipFocus(on) { on = !!on; if (on === chipOn) return; chipOn = on; if (on) chipCur = isSurah() || wide() ? 1 : 0; paint(); }   /* a repaint must not move the cursor */
   function chipMove(d) { var b = chipBtns(), n = b.length; if (chipCur >= n) chipCur = 0; chipCur = (chipCur + d + n) % n; paint(); }
   function chipOK() { var b = chipBtns(); (b[Math.min(chipCur, b.length - 1)] || toggle)(); }
   /* Play/Pause must never open the menu: toggle the current audio, or start a default if nothing has played yet. */
@@ -123,13 +124,14 @@
     var btn = el('mBtn'); if (btn) btn.innerHTML = s ? (playing ? PAUSE : PLAY) : '';
     var pv = el('mPrev'), nx = el('mNext'), rp = el('mRep');
     if (pv) { pv.innerHTML = PREV; nx.innerHTML = NEXT; rp.innerHTML = REP;
-      pv.style.display = nx.style.display = rp.style.display = surah ? 'flex' : 'none';
+      pv.style.display = nx.style.display = rp.style.display = surah ? 'flex' : 'none'; if (!s && wide() && btn) btn.innerHTML = PLAY;
       rp.classList.toggle('on', repeat); }
     /* highlight the focused control (prev/play/next/repeat) only while the chip itself is focused */
-    var order = [pv, btn, nx, rp], fi = chipOn ? Math.min(chipCur, surah ? 3 : 0) : -1;
-    order.forEach(function (b, i) { if (b) b.classList.toggle('bf', surah ? i === fi : (b === btn && fi === 0)); });
+    var order = [pv, btn, nx, rp], many = surah || wide(), fi = chipOn ? Math.min(chipCur, surah ? 3 : wide() ? 2 : 0) : -1;
+    order.forEach(function (b, i) { if (b) b.classList.toggle('bf', many ? i === fi : (b === btn && fi === 0)); });
     el('mChip').style.display = s ? 'flex' : 'none';
     el('mChip').classList.toggle('playing', playing);     /* keep the 'mf' focus class intact */
+    if (window.__audio) window.__audio();
     rollTitle();
     if (el('mp').className.indexOf('open') < 0) return;
     el('mTitle').textContent = title(); el('mSub').textContent = !Net.up ? Net.msg('audio') : view === 'root' ? t().sub : ''; el('mHint').textContent = back.length ? t().hint : t().hintTop;
@@ -174,6 +176,6 @@
 
   Net.on(function (up) { if (up && bad && view !== 'root') (view === 'radios' ? loadRadios : loadReciters)(); paint(); });
   window.Music = { open: open, close: close, move: move, select: selectRow, back: appBack, toggle: toggle, next: next, prev: prev, vol: setVol, lang: setLang, playing: function () { return !!cur; },
-    isSurah: isSurah, repeat: toggleRepeat, chipFocus: chipFocus, chipMove: chipMove, chipOK: chipOK,
+    isSurah: isSurah, repaint: function () { paint(); }, info: function () { var d = au && cur && cur.kind === 'surah' && isFinite(au.duration) && au.duration > 0; return { on: !!cur, vol: vol, state: state, status: status(), surah: isSurah(), part: d ? au.currentTime / au.duration : state === 'play' && cur ? 1 : 0 }; }, repeat: toggleRepeat, chipFocus: chipFocus, chipMove: chipMove, chipOK: chipOK,
     isPlaying: function () { return playing; }, pause: function () { if (cur && playing) pause(); }, resume: function () { if (cur && !playing) resume(); } };
 })();

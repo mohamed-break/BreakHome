@@ -20,7 +20,7 @@
   var FEEDS = { ar: [['https://aawsat.com/feed', 'الشرق الأوسط'], ['https://www.aljazeera.net/rss', 'الجزيرة نت']],
     en: [['https://www.aljazeera.com/xml/rss/all.xml', 'Al Jazeera'], ['https://www.arabnews.com/rss.xml', 'Arab News']] };
   var PER = 8, DAY = 86400000;
-  var lang = 'en', on = false, topics = [], items = [], cur = 0, focused = false, pool = [], extra = {}, poolLang = '', poolAt = 0, job = 0;
+  var card = false, told = null, lang = 'en', on = false, topics = [], items = [], cur = 0, focused = false, pool = [], extra = {}, poolLang = '', poolAt = 0, job = 0;
 
   function get(u, ok, bad) { var x = new XMLHttpRequest(); x.open('GET', u); x.timeout = 20000; x.onload = function () { if (x.status >= 200 && x.status < 300) ok(x.responseText); else bad(); }; x.onerror = x.ontimeout = function () { bad(); if (Net.up) Net.check(); }; x.send(); }
   function tx(n, tag) { var e = n.getElementsByTagName(tag)[0]; return e ? e.textContent.trim() : ''; }
@@ -61,7 +61,7 @@
       list = list.slice().sort(function (a, b) { return b.ts - a.ts; }).concat(extra[lang + k] || []);
       var n = 0; list.forEach(function (x) { if (n >= PER || used[x.title]) return; used[x.title] = 1; n++; out.push({ it: x, topic: k }); });
     });
-    items = out; if (cur >= items.length) cur = 0; show();
+    items = out; if (cur >= items.length) cur = 0; show(); if (told) told();
   }
   function topUp(my) {
     topics.forEach(function (k) {
@@ -73,7 +73,7 @@
     });
   }
   function update(force) {
-    if (!on || !topics.length) { items = []; show(); return; }
+    if (!on && !card || !topics.length) { items = []; show(); return; }
     var my = ++job;
     if (!force && poolLang === lang && pool.length && Date.now() - poolAt < 14 * 60000) { arrange(); topUp(my); return; }
     var feeds = FEEDS[lang], left = feeds.length, got = []; if (poolLang !== lang) { pool = []; items = []; show(); } if (force) extra = {};
@@ -118,13 +118,15 @@
     get(it.link, function (h) { var b = null; try { b = extract(h); } catch (e) {} if (b && b.paras.length) it.body = b; cb(it.body || null); }, function () { cb(null); });
   }
 
-  Net.on(function (up) { if (up && on) update(true); else show(); });
+  Net.on(function (up) { if (up && (on || card)) update(true); else show(); });
 
   window.News = {
-    config: function (o) { var same = lang === o.lang && on === !!o.on && topics.join() === (o.topics || []).join(); lang = o.lang || lang; on = !!o.on; topics = (o.topics || []).slice(); if (same && items.length && Date.now() - poolAt < 14 * 60000) return; update(); },
+    config: function (o) { var same = lang === o.lang && on === !!o.on && card === !!o.card && topics.join() === (o.topics || []).join(); lang = o.lang || lang; on = !!o.on; card = !!o.card; topics = (o.topics || []).slice(); if (same && items.length && Date.now() - poolAt < 14 * 60000) return; update(); },
     update: update, order: ORDER, label: label, article: article,
     focus: function (f) { f = !!f; if (f === focused) return; focused = f; if (f) cur = 0; if (f) show(); else if (pool.length) arrange(); else show(); },
     move: function (d) { if (!items.length) return; cur = (cur + d + items.length) % items.length; renderOne(); },
+    changed: function (f) { told = f; }, pick: function (i) { cur = i; },
+    peek: function (i) { var x = items[i]; return x ? { title: x.it.title, source: x.it.source, when: relTime(x.it.ts) } : null; },
     count: function () { return items.length; },
     current: function () { var x = items[cur]; return x ? { title: x.it.title, source: x.it.source, when: relTime(x.it.ts), section: label(x.topic), color: color(x.topic), summary: x.it.summary, link: x.it.link } : null; } };
   setInterval(function () { if (!focused && !document.hidden) update(true); }, 15 * 60000);

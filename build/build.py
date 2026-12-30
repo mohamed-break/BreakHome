@@ -29,7 +29,7 @@ ed('js/app.js',
 ed('js/music.js',("cx.style.setProperty('--sh', (lng === 'ar' ? sh : -sh) + 'px');","var ks = el('mrollk') || document.head.appendChild(document.createElement('style')); ks.id = 'mrollk'; ks.textContent = '@keyframes mroll{from{transform:translateX(0)}to{transform:translateX(' + (lng === 'ar' ? sh : -sh) + 'px)}}';"))
 ed('css/style.css',("width:var(--ts,144px);height:var(--ts,144px)","width:144px;height:144px"),("@keyframes mroll{from{transform:translateX(0)}to{transform:translateX(var(--sh,0))}}",""),(".tint .tc{color:var(--tc)}",""),(".tint .rb i{background:var(--rb)}",""))
 # margin-inline-* needs Chromium 69: the engine's older names for the same thing
-t=rd(D+'/css/style.css');t,n=re.subn(r'(margin|padding)-inline-(start|end):',r'-webkit-\1-\2:',t);t=re.sub(r'unicode-bidi: ?(isolate|plaintext)',r'unicode-bidi:-webkit-\1',t);assert n>=15 and 'var(' not in t and '-inline-' not in t.replace('inline-block','').replace('inline-flex',''),n
+t=rd(D+'/css/style.css');t,n=re.subn(r'(margin|padding|border)-inline-(start|end):',r'-webkit-\1-\2:',t);t=re.sub(r'unicode-bidi: ?(isolate|plaintext)',r'unicode-bidi:-webkit-\1',t);assert n>=15 and 'var(' not in t and '-inline-' not in t.replace('inline-block','').replace('inline-flex',''),n
 open(D+'/css/style.css','w').write(t)
 for f in [j+'.js' for j in JS]:
     j=rd(f'{D}/js/{f}');assert "setProperty('--" not in j and 'inline-start' not in j and 'inline-end' not in j,f
