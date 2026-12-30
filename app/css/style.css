@@ -407,21 +407,33 @@ html[lang=ar] #newsTrack{animation-name:marqR}
 .lay.l-arch:not(.secsm) #ap{font-size:32px}.lay #weather .none{order:1;margin:0}
 .lay #credit{top:997px}.lay .tight .app img,.lay .tight .app u{top:9%;width:56%;height:56%;left:22%!important;border-radius:10px}.lay .tight .app u{font-size:32px}
 
+/* ==== the "what's new" window ==== */
+#newp{display:none;position:absolute;z-index:40;top:0;left:0;width:1920px;height:1080px;background:rgba(4,8,20,.78)}
+#newp.open{display:flex;align-items:center;justify-content:center}
+#newbox{width:1120px;max-height:980px;overflow:hidden;background:linear-gradient(160deg,#1a2550,#0e1430);border-radius:30px;padding:52px 68px 48px;text-align:start;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(183,148,246,.3)}
+#newTitle{margin:0;font-size:50px;line-height:66px;font-weight:600}#newVer{margin:4px 0 26px;font-size:28px;opacity:.8}
+#newList{border-top:1px solid rgba(255,255,255,.2);padding-top:22px;max-height:640px;overflow:hidden}
+#newList h3{margin:14px 0 4px;font-size:27px;font-weight:600;color:#c7b2ff}
+#newList ul{margin:0;padding:0;list-style:none}#newList li{position:relative;font-size:31px;line-height:44px;padding-top:10px;padding-inline-start:38px}
+#newList li::before{content:'';position:absolute;top:27px;width:12px;height:12px;border-radius:6px;background:#b794f6;margin-inline-start:-34px}
+#newOK{display:block;margin:38px auto 0;padding:18px 90px;border:4px solid #fff;border-radius:16px;background:#6d28d9;color:#fff;font-family:Plex,sans-serif;font-weight:600;font-size:32px;cursor:pointer}
+.lay #newbox{background:#0a1226}.lay #newList h3{color:#fcc272}.lay #newList li::before{background:#fcc272}.lay #newOK{border-color:#fcc272;background:#a86f1e}
+
 /* ==== see-through popups (Settings > Popup transparency). The pickers that preview the home screen stay solid ==== */
-.tr30 #sheet,.tr30 #msheet,.tr30 #wxbox,.tr30 #newsbox,.tr30 #exitbox,.tr30 #praybox{background:rgba(14,22,46,0.7)}.lay.tr30 #sheet,.lay.tr30 #msheet,.lay.tr30 #wxbox,.lay.tr30 #newsbox,.lay.tr30 #exitbox,.lay.tr30 #praybox{background:rgba(8,15,33,0.7)}
-.tr30 #panel,.tr30 #mp,.tr30 #wxp,.tr30 #newsp,.tr30 #exitp,.tr30 #prayp{background:rgba(4,8,20,0.46)}.tr30 #all{background:rgba(6,10,26,0.84)}
+.tr30 #sheet,.tr30 #msheet,.tr30 #wxbox,.tr30 #newsbox,.tr30 #exitbox,.tr30 #praybox,.tr30 #newbox{background:rgba(14,22,46,0.7)}.lay.tr30 #sheet,.lay.tr30 #msheet,.lay.tr30 #wxbox,.lay.tr30 #newsbox,.lay.tr30 #exitbox,.lay.tr30 #praybox,.lay.tr30 #newbox{background:rgba(8,15,33,0.7)}
+.tr30 #panel,.tr30 #mp,.tr30 #wxp,.tr30 #newsp,.tr30 #exitp,.tr30 #prayp,.tr30 #newp{background:rgba(4,8,20,0.46)}.tr30 #all{background:rgba(6,10,26,0.84)}
 .tr30.pop main,.tr30.pop #mChip,.tr30.pop #news{opacity:0.4}
-.tr50 #sheet,.tr50 #msheet,.tr50 #wxbox,.tr50 #newsbox,.tr50 #exitbox,.tr50 #praybox{background:rgba(14,22,46,0.5)}.lay.tr50 #sheet,.lay.tr50 #msheet,.lay.tr50 #wxbox,.lay.tr50 #newsbox,.lay.tr50 #exitbox,.lay.tr50 #praybox{background:rgba(8,15,33,0.5)}
-.tr50 #panel,.tr50 #mp,.tr50 #wxp,.tr50 #newsp,.tr50 #exitp,.tr50 #prayp{background:rgba(4,8,20,0.42)}.tr50 #all{background:rgba(6,10,26,0.71)}
+.tr50 #sheet,.tr50 #msheet,.tr50 #wxbox,.tr50 #newsbox,.tr50 #exitbox,.tr50 #praybox,.tr50 #newbox{background:rgba(14,22,46,0.5)}.lay.tr50 #sheet,.lay.tr50 #msheet,.lay.tr50 #wxbox,.lay.tr50 #newsbox,.lay.tr50 #exitbox,.lay.tr50 #praybox,.lay.tr50 #newbox{background:rgba(8,15,33,0.5)}
+.tr50 #panel,.tr50 #mp,.tr50 #wxp,.tr50 #newsp,.tr50 #exitp,.tr50 #prayp,.tr50 #newp{background:rgba(4,8,20,0.42)}.tr50 #all{background:rgba(6,10,26,0.71)}
 .tr50.pop main,.tr50.pop #mChip,.tr50.pop #news{opacity:0.25}
-.tr70 #sheet,.tr70 #msheet,.tr70 #wxbox,.tr70 #newsbox,.tr70 #exitbox,.tr70 #praybox{background:rgba(14,22,46,0.3)}.lay.tr70 #sheet,.lay.tr70 #msheet,.lay.tr70 #wxbox,.lay.tr70 #newsbox,.lay.tr70 #exitbox,.lay.tr70 #praybox{background:rgba(8,15,33,0.3)}
-.tr70 #panel,.tr70 #mp,.tr70 #wxp,.tr70 #newsp,.tr70 #exitp,.tr70 #prayp{background:rgba(4,8,20,0.38)}.tr70 #all{background:rgba(6,10,26,0.57)}
+.tr70 #sheet,.tr70 #msheet,.tr70 #wxbox,.tr70 #newsbox,.tr70 #exitbox,.tr70 #praybox,.tr70 #newbox{background:rgba(14,22,46,0.3)}.lay.tr70 #sheet,.lay.tr70 #msheet,.lay.tr70 #wxbox,.lay.tr70 #newsbox,.lay.tr70 #exitbox,.lay.tr70 #praybox,.lay.tr70 #newbox{background:rgba(8,15,33,0.3)}
+.tr70 #panel,.tr70 #mp,.tr70 #wxp,.tr70 #newsp,.tr70 #exitp,.tr70 #prayp,.tr70 #newp{background:rgba(4,8,20,0.38)}.tr70 #all{background:rgba(6,10,26,0.57)}
 .tr70.pop main,.tr70.pop #mChip,.tr70.pop #news{opacity:0.14}
-.tr90 #sheet,.tr90 #msheet,.tr90 #wxbox,.tr90 #newsbox,.tr90 #exitbox,.tr90 #praybox{background:rgba(14,22,46,0.1)}.lay.tr90 #sheet,.lay.tr90 #msheet,.lay.tr90 #wxbox,.lay.tr90 #newsbox,.lay.tr90 #exitbox,.lay.tr90 #praybox{background:rgba(8,15,33,0.1)}
-.tr90 #panel,.tr90 #mp,.tr90 #wxp,.tr90 #newsp,.tr90 #exitp,.tr90 #prayp{background:rgba(4,8,20,0.36)}.tr90 #all{background:rgba(6,10,26,0.42)}
+.tr90 #sheet,.tr90 #msheet,.tr90 #wxbox,.tr90 #newsbox,.tr90 #exitbox,.tr90 #praybox,.tr90 #newbox{background:rgba(14,22,46,0.1)}.lay.tr90 #sheet,.lay.tr90 #msheet,.lay.tr90 #wxbox,.lay.tr90 #newsbox,.lay.tr90 #exitbox,.lay.tr90 #praybox,.lay.tr90 #newbox{background:rgba(8,15,33,0.1)}
+.tr90 #panel,.tr90 #mp,.tr90 #wxp,.tr90 #newsp,.tr90 #exitp,.tr90 #prayp,.tr90 #newp{background:rgba(4,8,20,0.36)}.tr90 #all{background:rgba(6,10,26,0.42)}
 .tr90.pop main,.tr90.pop #mChip,.tr90.pop #news{opacity:0.08}
-.tr #sheet,.tr #msheet,.tr #wxbox,.tr #newsbox,.tr #exitbox,.tr #praybox{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.6);box-shadow:0 0 0 1px rgba(255,255,255,.2)}.tr #all{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.6)}
+.tr #sheet,.tr #msheet,.tr #wxbox,.tr #newsbox,.tr #exitbox,.tr #praybox,.tr #newbox{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.6);box-shadow:0 0 0 1px rgba(255,255,255,.2)}.tr #all{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.6)}
 .tr .row.f,.tr .mrow.f,.tr button,.tr #news{text-shadow:none}.tr main,.tr #mChip,.tr #news{transition:opacity .2s}
 .tr #panel.bg,.tr #panel.lay{background:none}.tr #panel.bg #sheet,.tr #panel.lay #sheet{background:#101a36;text-shadow:none}.lay.tr #panel.bg #sheet,.lay.tr #panel.lay #sheet{background:#0a1226}
 /* the prayer alert can come up over another popup: that one steps aside until it closes */
-.tr.praying #panel,.tr.praying #all,.tr.praying #mp,.tr.praying #wxp,.tr.praying #newsp,.tr.praying #exitp{visibility:hidden}
+.tr.praying #panel,.tr.praying #all,.tr.praying #mp,.tr.praying #wxp,.tr.praying #newsp,.tr.praying #exitp,.tr.praying #newp{visibility:hidden}

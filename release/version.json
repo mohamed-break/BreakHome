@@ -1,16 +1,16 @@
 {
- "v": "2.10.0",
+ "v": "2.11.0",
  "shell": 1,
  "notes": {
-  "en": "New: see-through popups. Change it in Settings > Popup transparency.",
-  "ar": "جديد: نوافذ شفافة. يمكنك تغييرها من الإعدادات > شفافية النوافذ."
+  "en": "Updates can now be pushed to this TV. Turn this on or off in Settings > Updates. Choose how often the TV looks for a new version: every 5, 10 or 15 minutes. After each update, this window shows what is new.",
+  "ar": "يمكن الآن إرسال التحديثات إلى هذا التلفزيون مباشرة. يمكنك تفعيل ذلك أو إيقافه من الإعدادات > التحديثات. اختر كل كم دقيقة يبحث التلفزيون عن إصدار جديد: 5 أو 10 أو 15. بعد كل تحديث تعرض هذه النافذة أهم الجديد."
  },
  "ed": {
   "t5": {
    "code": {
-    "u": "release/2.10.0/t5.json",
-    "sha": "f6d50956a7927c336cc65ce44e7f540be79459dc0e68aa391f40381f5d7063a2",
-    "size": 190391
+    "u": "release/2.11.0/t5.json",
+    "sha": "7e86fb3f63b705449fec15a488160352daca52fdb26d7ab335a7b674e6040e7c",
+    "size": 197732
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",
@@ -53,9 +53,9 @@
   },
   "t3": {
    "code": {
-    "u": "release/2.10.0/t3.json",
-    "sha": "1d4b7b334f2769761ac84470fe7eb54912df0b7704811905054a922678403378",
-    "size": 190550
+    "u": "release/2.11.0/t3.json",
+    "sha": "94a35e667619f32229d4954a828ac6d050464d477a82e99fa926cf3543c82fe0",
+    "size": 197893
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",

@@ -1,4 +1,5 @@
-"""Builds a release of Break Home from app/ (run it from anywhere: python3 build/build.py "English notes" "Arabic notes").
+"""Builds a release of Break Home from app/ (run it from anywhere: python3 build/build.py).
+Write what is new for users in app/js/changes.js first: TVs show it after the update.
 
 dist/BreakHome-Tizen5-and-newer.wgt   for 2019 TVs and later ("t5")
 dist/BreakHome-Tizen3-and-4.wgt       the same app adjusted for Chromium 47/56, the engine of 2017 and 2018 TVs ("t3")
@@ -8,9 +9,9 @@ release/version.json                  what every TV reads to see whether there i
 The version comes from app/config.xml. A push to main publishes the release to every TV.
 Files outside the code bundle (js/boot.js, service/, config.xml, icon.png) reach a TV only by installing the package again.
 If a release cannot work without such a change, raise SHELL in js/boot.js: older installs are then told to install by hand."""
-import shutil,os,re,zipfile,json,hashlib,sys,tempfile
+import shutil,os,re,zipfile,json,hashlib,tempfile
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));S=R+'/app';T=tempfile.mkdtemp();D=T+'/t3'
-JS=['prayer','sky','music','news','home','app']
+JS=['prayer','sky','music','news','home','changes','app']
 sha=lambda b:hashlib.sha256(b).hexdigest()
 rd=lambda p:open(p,encoding='utf-8').read()
 def ed(f,*prs):
@@ -37,7 +38,9 @@ ed('config.xml',('required_version="5.0"','required_version="3.0"'),('    <icon 
 V=re.search(r'<widget[^>]* version="([\d.]+)"',rd(S+'/config.xml')).group(1);SHELL=int(re.search(r"SHELL = (\d+)",rd(S+'/js/boot.js')).group(1))
 assets={os.path.relpath(os.path.join(d,f),S).replace(os.sep,'/'):0 for d,_,fs in os.walk(S) for f in fs if re.search(r'(photos|sounds|fonts)/?$',d) and not f.endswith('.txt')}
 for p in assets: assets[p]=sha(open(f'{S}/{p}','rb').read())
-notes={'en':sys.argv[1] if len(sys.argv)>1 else '','ar':sys.argv[2] if len(sys.argv)>2 else ''}
+CH=json.loads(rd(S+'/js/changes.js').split('window.CHANGES =',1)[1].strip().rstrip(';'))
+assert CH[0]['v']==V and CH[0]['en'] and len(CH[0]['en'])==len(CH[0]['ar']),'app/js/changes.js needs an entry for '+V
+notes={l:' '.join(CH[0][l]) for l in('en','ar')}
 rel=f'{R}/release/{V}';os.makedirs(rel,exist_ok=True);os.makedirs(R+'/dist',exist_ok=True)
 man={'v':V,'shell':SHELL,'notes':notes,'ed':{}}
 for e,src,out in (('t5',S,'BreakHome-Tizen5-and-newer.wgt'),('t3',D,'BreakHome-Tizen3-and-4.wgt')):
