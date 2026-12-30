@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://break.home/BreakHome" version="2.7.1" viewmodes="maximized">
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://break.home/BreakHome" version="2.8.0" viewmodes="maximized">
     <tizen:application id="BrkHome001.BreakHome" package="BrkHome001" required_version="5.0"/>
     <content src="index.html"/>
     <tizen:app-control><tizen:src name="index.html" reload="disable"/><tizen:operation name="http://tizen.org/appcontrol/operation/main"/></tizen:app-control>

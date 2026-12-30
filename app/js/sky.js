@@ -87,7 +87,7 @@
   var cache = {}, last = null, onReady = null;
   function photo(name) {
     var p = cache[name];
-    if (!p) { p = cache[name] = { ok: false, bad: false, img: new Image() }; p.img.onload = function () { p.ok = true; if (onReady) onReady(); }; p.img.onerror = function () { p.bad = true; if (onReady) onReady(); }; p.img.src = (window.PREVIEW_PHOTOS || {})[name] || 'photos/' + name + '.jpg'; }
+    if (!p) { p = cache[name] = { ok: false, bad: false, img: new Image() }; p.img.onload = function () { p.ok = true; if (onReady) onReady(); }; p.img.onerror = function () { p.bad = true; if (onReady) onReady(); }; p.img.src = (window.PREVIEW_PHOTOS || {})[name] || (window.Boot ? Boot.url('photos/' + name + '.jpg') : 'photos/' + name + '.jpg'); }
     return p;
   }
   function choose(bg, alt) { return bg !== 'auto' ? bg : alt < -5 ? 'kingdom-night' : alt < 9 ? 'dunes' : 'turaif'; }
