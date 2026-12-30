@@ -1,16 +1,16 @@
 {
- "v": "2.9.0",
+ "v": "2.10.0",
  "shell": 1,
  "notes": {
-  "en": "New: Layouts. Choose how the home screen looks in Settings > Layout.",
-  "ar": "جديد: التصاميم. اختر شكل الشاشة الرئيسية من الإعدادات > التصميم."
+  "en": "New: see-through popups. Change it in Settings > Popup transparency.",
+  "ar": "جديد: نوافذ شفافة. يمكنك تغييرها من الإعدادات > شفافية النوافذ."
  },
  "ed": {
   "t5": {
    "code": {
-    "u": "release/2.9.0/t5.json",
-    "sha": "d302cb2a8e10461dfe96cfaddfe1e136d185fca923b9713c629c37de2d2dda74",
-    "size": 186380
+    "u": "release/2.10.0/t5.json",
+    "sha": "f6d50956a7927c336cc65ce44e7f540be79459dc0e68aa391f40381f5d7063a2",
+    "size": 190391
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",
@@ -53,9 +53,9 @@
   },
   "t3": {
    "code": {
-    "u": "release/2.9.0/t3.json",
-    "sha": "f5e7975b99ffa12c88637fc4e3044c311790f67777e90eeaf0df76a90c175e91",
-    "size": 186539
+    "u": "release/2.10.0/t3.json",
+    "sha": "1d4b7b334f2769761ac84470fe7eb54912df0b7704811905054a922678403378",
+    "size": 190550
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",
