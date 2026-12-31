@@ -1,16 +1,16 @@
 {
- "v": "2.13.0",
+ "v": "2.14.0",
  "shell": 1,
  "notes": {
-  "en": "Arch, Window and Skyline have a new look: glass panels, gold light and sharper pictures. New cards: Qibla direction, live TV and sources, hadith of the day, air quality and latest news. Press Up from the apps to reach them. Settings > Updates shows when the TV last looked for a pushed update, and the last one it received.",
-  "ar": "مظهر جديد لتصاميم القوس والنافذة والأفق: لوحات زجاجية وإضاءة ذهبية وصور أوضح. بطاقات جديدة: اتجاه القبلة، والتلفزيون والمصادر، وحديث اليوم، وجودة الهواء، وآخر الأخبار. اضغط للأعلى من شريط التطبيقات للوصول إليها. تعرض الإعدادات > التحديثات وقت آخر بحث عن تحديث مرسل، وآخر تحديث مرسل وصل إلى التلفزيون."
+  "en": "New layout: Widgets. Clear glass cards over the photo, a large clock, and a ring that counts down to the next prayer. Choose it in Settings > Layout. Its photo follows the time of day, and you can pick another under Background.",
+  "ar": "تصميم جديد: بطاقات زجاجية شفافة فوق الصورة، وساعة كبيرة، وحلقة تعد الوقت المتبقي للصلاة القادمة. اختره من الإعدادات > التصميم. تتغير صورته مع وقت اليوم، ويمكنك اختيار صورة أخرى من الخلفية."
  },
  "ed": {
   "t5": {
    "code": {
-    "u": "release/2.13.0/t5.json",
-    "sha": "8f062a45e29d0ce9999e6792734c8573fecb61ba6a5441814664fd5f3bce8c27",
-    "size": 238234
+    "u": "release/2.14.0/t5.json",
+    "sha": "34b207bbe1bc73d043f1a61a38489787c9addf74981fb40b908454d6b69e2ce4",
+    "size": 251541
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",
@@ -54,9 +54,9 @@
   },
   "t3": {
    "code": {
-    "u": "release/2.13.0/t3.json",
-    "sha": "7d51814484006879115a4c363c3009db99b943bfff8000ee6c3a7196fff36587",
-    "size": 238415
+    "u": "release/2.14.0/t3.json",
+    "sha": "ab6eaafd054a35a89f17dbe6b398475c757099f0a9c48ef7c69c74577443f5b3",
+    "size": 251727
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",

@@ -107,6 +107,7 @@
   function chipBtns() { return isSurah() ? [prev, toggle, next, toggleRepeat] : wide() && cur ? [prev, toggle, next] : [toggle]; }
   function chipFocus(on) { on = !!on; if (on === chipOn) return; chipOn = on; if (on) chipCur = isSurah() || wide() ? 1 : 0; paint(); }   /* a repaint must not move the cursor */
   function chipMove(d) { var b = chipBtns(), n = b.length; if (chipCur >= n) chipCur = 0; chipCur = (chipCur + d + n) % n; paint(); }
+  function chipEnd(d) { var n = chipBtns().length; return !cur || (d > 0 ? chipCur >= n - 1 : chipCur <= 0); }
   function chipOK() { var b = chipBtns(); (b[Math.min(chipCur, b.length - 1)] || toggle)(); }
   /* Play/Pause must never open the menu: toggle the current audio, or start a default if nothing has played yet. */
   function toggle() { if (!cur) return playRadio(RADIOS, 0); if (playing) pause(); else resume(); }
@@ -176,6 +177,6 @@
 
   Net.on(function (up) { if (up && bad && view !== 'root') (view === 'radios' ? loadRadios : loadReciters)(); paint(); });
   window.Music = { open: open, close: close, move: move, select: selectRow, back: appBack, toggle: toggle, next: next, prev: prev, vol: setVol, lang: setLang, playing: function () { return !!cur; },
-    isSurah: isSurah, repaint: function () { paint(); }, info: function () { var d = au && cur && cur.kind === 'surah' && isFinite(au.duration) && au.duration > 0; return { on: !!cur, vol: vol, state: state, status: status(), surah: isSurah(), part: d ? au.currentTime / au.duration : state === 'play' && cur ? 1 : 0 }; }, repeat: toggleRepeat, chipFocus: chipFocus, chipMove: chipMove, chipOK: chipOK,
+    isSurah: isSurah, repaint: function () { paint(); }, info: function () { var d = au && cur && cur.kind === 'surah' && isFinite(au.duration) && au.duration > 0; return { on: !!cur, vol: vol, state: state, status: status(), surah: isSurah(), part: d ? au.currentTime / au.duration : state === 'play' && cur ? 1 : 0 }; }, repeat: toggleRepeat, chipFocus: chipFocus, chipMove: chipMove, chipEnd: chipEnd, chipOK: chipOK,
     isPlaying: function () { return playing; }, pause: function () { if (cur && playing) pause(); }, resume: function () { if (cur && !playing) resume(); } };
 })();

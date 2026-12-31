@@ -2,6 +2,17 @@
    The part after "=" is plain JSON. */
 window.CHANGES = [
  {
+  "v": "2.14.0",
+  "en": [
+   "New layout: Widgets. Clear glass cards over the photo, a large clock, and a ring that counts down to the next prayer.",
+   "Choose it in Settings > Layout. Its photo follows the time of day, and you can pick another under Background."
+  ],
+  "ar": [
+   "تصميم جديد: بطاقات زجاجية شفافة فوق الصورة، وساعة كبيرة، وحلقة تعد الوقت المتبقي للصلاة القادمة.",
+   "اختره من الإعدادات > التصميم. تتغير صورته مع وقت اليوم، ويمكنك اختيار صورة أخرى من الخلفية."
+  ]
+ },
+ {
   "v": "2.13.0",
   "en": [
    "Arch, Window and Skyline have a new look: glass panels, gold light and sharper pictures.",

@@ -62,12 +62,14 @@
   S.keySnd = S.keySnd === false ? 0 : [0, 1, 2, 3, 4, 5, 6].indexOf(S.keySnd) >= 0 ? S.keySnd : 2;   /* button sound: 0 off, otherwise KC[n - 1] */
   S.homeKey = S.homeKey !== false;       /* the Home button opens Break Home */
   /* layouts: where everything sits, its colours and how a selection looks. [key, English, Arabic]; css/style.css has one block for each */
-  var LAYS = [['color', 'Classic, coloured', 'كلاسيكي ملوّن'], ['white', 'Classic, white', 'كلاسيكي أبيض'], ['arch', 'Arch', 'القوس'], ['window', 'Window', 'النافذة'], ['skyline', 'Skyline', 'الأفق']];
+  var LAYS = [['color', 'Classic, coloured', 'كلاسيكي ملوّن'], ['white', 'Classic, white', 'كلاسيكي أبيض'], ['arch', 'Arch', 'القوس'], ['window', 'Window', 'النافذة'], ['skyline', 'Skyline', 'الأفق'], ['widgets', 'Widgets', 'بطاقات زجاجية']];
   function layIdx() { for (var i = 0; i < LAYS.length; i++) if (LAYS[i][0] === S.layout) return i; return 0; }
   if (!LAYS.some(function (l) { return l[0] === S.layout; })) S.layout = S.tint === false ? 'white' : 'color';
   S.bgs = S.bgs || {};                    /* the background chosen for each newer layout; none = the layout's own picture */
   var POPTR = [0, 30, 50, 70, 90]; if (POPTR.indexOf(S.popTr) < 0) S.popTr = 30;     /* how see-through the popups are, in per cent; one CSS block each */
   function gold() { return layIdx() > 1; }
+  function wid() { return S.layout === 'widgets'; }
+  function newsCard() { return S.layout === 'skyline' || wid(); }
   function getBg() { return gold() ? S.bgs[S.layout] || 'own' : S.bg; }
   function setBg(k) { if (gold()) S.bgs[S.layout] = k; else S.bg = k; }
   function bgList() { return gold() ? [['own', 'The layout’s own picture', 'صورة التصميم']].concat(BGS) : BGS; }
@@ -84,7 +86,7 @@
   /* change the background by itself every S.rotate minutes */
   var ROT = [0, 1, 5, 15, 30, 60], rotBg = null, rotOn = 0, rotTimer; if (ROT.indexOf(S.rotate) < 0) S.rotate = 0;
   var ROTPICS = ['dunes', 'kingdom-night', 'kafd-plaza', 'najdi', 'skyline', 'sunset', 'turaif'];
-  function effBg() { var b = getBg(); return b === 'own' ? 'lay-' + S.layout : S.rotate && rotBg && mode !== 'bg' ? rotBg : b; }
+  function effBg() { var b = getBg(); return b === 'own' ? wid() ? 'dunes' : 'lay-' + S.layout : S.rotate && rotBg && mode !== 'bg' ? rotBg : b; }
   function setupRotate() { if (S.rotate === rotOn) return; rotOn = S.rotate; clearInterval(rotTimer); rotBg = S.rotate ? (ROTPICS.indexOf(S.bg) >= 0 ? S.bg : ROTPICS[0]) : null; if (S.rotate) rotTimer = setInterval(function () { if (document.hidden) return; rotBg = ROTPICS[(ROTPICS.indexOf(rotBg) + 1) % ROTPICS.length]; draw(); }, S.rotate * 60000); }
   var wx = read('weather', null), installed = null;
   function t() { return T[S.lang]; }
@@ -122,6 +124,7 @@
   /* ---- drawing ---- */
   var stamp = 0; Sky.ready(function () { stamp++; if (ready) draw(); });
   var ready = false, shownKey = '';
+  var ring = null;                        /* the next prayer, for the ring in Widgets */
   function drawTime() {
     var L = t(), rtl = S.lang === 'ar', n = now(), d = ksa(n), day = Math.floor((n + TZ * 3600000) / DAY), real = d.getUTCHours() * 60 + d.getUTCMinutes(), min = real, h = hijri(day), c = CITIES[S.city];
     var P = prayers(day), i, nx = -1, cur = -1;
@@ -135,9 +138,10 @@
       el('hm').textContent = hhmm(min); el('ap').textContent = S.h24 ? '' : (min < 720 ? L.am : L.pm);
       el('date').innerHTML = '<span>' + L.days[d.getUTCDay()] + (rtl ? '، ' : ', ') + d.getUTCDate() + ' ' + L.months[d.getUTCMonth()] + '</span><i>  ·  </i><span>' + h.d + ' ' + L.hm[h.m - 1] + ' ' + h.y + ' ' + L.ah + '</span>';
       var name = h.m === 9 && on === 4 ? L.iftar : L.p[on];
+      ring = { name: name, now: cur >= 0, left: left };
       el('who').textContent = cur >= 0 ? L.isNow : fill(L.next, { p: name });
       el('left').textContent = cur >= 0 ? name : ((left >= 60 ? Math.floor(left / 60) + ' ' + L.h + ' ' : '') + (left % 60 || left < 60 ? left % 60 + ' ' + L.m : '')).trim();
-      var sc = Sky.scene({ bg: effBg(), day: day, min: min, P: P, lat: c[2], lng: c[3], rtl: rtl, sky: k, own: gold() }); if (gold()) Sky.moonOn(el('moon'), day, min);  var cr = bgName(sc.bg); el('credit').textContent = cr && cr[3] ? 'Photo: ' + cr[3] + ', cropped and toned' : '';
+      var sc = Sky.scene({ bg: effBg(), day: day, min: min, P: P, lat: c[2], lng: c[3], rtl: rtl, sky: k, own: gold(), clean: wid() }); if (gold()) Sky.moonOn(el('moon'), day, min);  var cr = bgName(sc.bg); el('credit').textContent = cr && cr[3] ? 'Photo: ' + cr[3] + ', cropped and toned' : '';
       lastNight = night; lastDay = day;
       el('calTitle').innerHTML = esc(L.cal) + (gold() ? svg(MOSQUE) : ''); var T2 = nx < 0 && cur < 0 ? prayers(day + 1) : P;
       el('list').innerHTML = T2.map(function (m, i) { return '<div class="pr p' + i + (i === on ? ' on' : T2 === P && m < min ? ' past' : '') + '"><span>' + L.p[i] + '</span><b>' + hhmm(m) + (S.h24 ? '' : '<small>' + (m < 720 ? L.am : L.pm) + '</small>') + '</b></div>'; }).join('');
@@ -261,8 +265,8 @@
     var h = '', L = t(); VIS = shownApps(); TILES = VIS.length + 5;
     VIS.forEach(function (a, i) { h += '<div class="app' + (a.add ? ' add' : '') + '" data-i="' + i + '" style="background:' + a.color + '">' + (a.add ? svg('<path d="M24 10v28M10 24h28"/>') : '<u' + (gold() ? ' style="background:' + a.color + '"' : '') + '>' + esc(appName(a).charAt(0)) + '</u>') + '<b dir="auto">' + esc(appName(a)) + '</b></div>'; });
     var b = VIS.length;
-    [[IC.music, L.music], [IC.src, L.srcs], [IC.grid, L.all], [IC.gear, L.settings], [IC.exit, L.exit]].forEach(function (x, i) { h += '<div class="app sys" data-i="' + (b + i) + '">' + svg(x[0]) + x[1] + '</div>'; });
-    var n = VIS.length + 5, sz = gold() ? Math.min(112, Math.floor((1690 - 16 * (n - 1)) / n)) : Math.min(176, Math.floor((1744 - 16 * (n - 1)) / n)), box = el('apps').style; box.setProperty('--ts', sz + 'px'); box.top = (gold() ? 992 - (112 - sz) / 2 : 944) - sz + 'px'; el('apps').classList.toggle('tight', sz < 118); el('apps').classList.toggle('tiny', gold() && sz < 106);   /* always square, sharing the row; bottoms stay on one line */
+    [[IC.music, L.music], [IC.src, L.srcs], [IC.grid, L.all], [IC.gear, L.settings], [IC.exit, L.exit]].forEach(function (x, i) { h += '<div class="app sys" data-i="' + (b + i) + '">' + svg(x[0]) + '<span class="st">' + x[1] + '</span></div>'; });
+    var n = VIS.length + 5, gap = wid() ? (n > 12 ? 18 : 30) : 16, sz = wid() ? Math.min(122, Math.floor((1660 - gap * (n - 1)) / n)) : gold() ? Math.min(112, Math.floor((1690 - 16 * (n - 1)) / n)) : Math.min(176, Math.floor((1744 - 16 * (n - 1)) / n)), box = el('apps').style; box.setProperty('--ts', sz + 'px'); box.top = wid() ? 880 - sz / 2 + 'px' : (gold() ? 992 - (112 - sz) / 2 : 944) - sz + 'px'; el('apps').classList.toggle('tight', sz < 118); el('apps').classList.toggle('tiny', gold() && !wid() && sz < 106); el('apps').classList.toggle('snug', gap === 18);   /* always square, sharing the row; bottoms stay on one line */
     layClass(); el('apps').innerHTML = h; loadIcons(); mark(); if (ready) drawLay();
   }
   function musicOn() { try { return Music.playing(); } catch (e) { return false; } }
@@ -329,16 +333,35 @@
     var T1 = ar ? 'التلفزيون والمصادر' : 'Live TV & sources', T2 = ar ? 'حديث اليوم' : 'Hadith of the day', T3 = ar ? 'الطقس وجودة الهواء' : 'Weather & air quality', T4 = ar ? 'آخر الأخبار' : 'Latest news';
     var st = News.peek(newsN), nw = st ? '<p class="hd" style="margin-top:8px;height:66px" dir="auto">' + esc(st.title) + '</p><p class="src">' + esc([st.source, st.when].filter(Boolean).join(' · ')) + '</p>' : '<p class="hd" style="margin-top:8px">' + esc(Net.up ? L.loadN : Net.msg('news')) + '</p>';
     el('cards').innerHTML = A === 'arch' ? card(512, 672, 424, 176, T1, slots) + card(960, 672, 436, 176, T2, '<div class="in">' + (H[ar ? 1 : 0].length > 60 ? '' : svg(BOOK)) + '<div>' + had + '</div></div>', 'had') + card(1420, 672, 420, 176, T3, wc, 'wx')
-      : A === 'skyline' ? card(80, 656, 422, 176, T2, '<div class="in" style="margin-top:8px"><div>' + had + '</div></div>', 'had') + card(526, 656, 422, 176, T1, slots) + card(972, 656, 422, 176, T3, wc, 'wx') + card(1418, 656, 422, 176, T4, nw, 'news') : '';
+      : A === 'skyline' ? card(80, 656, 422, 176, T2, '<div class="in" style="margin-top:8px"><div>' + had + '</div></div>', 'had') + card(526, 656, 422, 176, T1, slots) + card(972, 656, 422, 176, T3, wc, 'wx') + card(1418, 656, 422, 176, T4, nw, 'news')
+      : A === 'widgets' ? card(ar ? 974 : 531, 410, 415, 302, T4, nw, 'news') + card(ar ? 531 : 974, 410, 415, 302, L.srcs, slots) : '';
     el('pic').innerHTML = A === 'window' ? '<div class="im" style="background-image:url(' + (window.Boot ? Boot.url('photos/lay-frame.jpg') : 'photos/lay-frame.jpg') + ')"><div><h3>' + esc(T2) + '</h3><p>' + esc(H[ar ? 1 : 0]) + '  ·  ' + esc(H[ar ? 3 : 2]) + '</p></div></div>' : '<svg class="co l" viewBox="0 0 250 190">' + corner('l') + '</svg><svg class="co r" viewBox="0 0 250 190">' + corner('r') + '</svg>'; el('pic').className = A === 'skyline' ? 'lit' : '';
     if (A === 'window') el('pic').setAttribute('data-act', 'had'); else el('pic').removeAttribute('data-act');
     CARDS = [].slice.call(document.querySelectorAll('#cards [data-act],#pic[data-act]')); if (A === 'skyline' || A === 'arch') CARDS.sort(function (x, y) { return x.getBoundingClientRect().left - y.getBoundingClientRect().left; });
+    if (A === 'widgets') { if (ar) CARDS.reverse(); el('calTop').innerHTML = ringSvg(ar); }
     waveFor = ''; drawAudio();
-    var tl = el('apps').children, f = tl[0], l = tl[tl.length - 1]; if (f && l) { var x0 = Math.min(f.offsetLeft, l.offsetLeft), x1 = Math.max(f.offsetLeft + f.offsetWidth, l.offsetLeft + l.offsetWidth), D = el('dock').style; if (A === 'skyline') { D.left = '0'; D.width = '1920px'; D.borderRadius = '0'; D.height = S.news ? '' : '212px'; } else { D.left = x0 - 20 + 'px'; D.width = x1 - x0 + 40 + 'px'; D.borderRadius = D.height = ''; } D.top = '868px'; }
+    var tl = el('apps').children, f = tl[0], l = tl[tl.length - 1]; if (f && l) { var x0 = Math.min(f.offsetLeft, l.offsetLeft), x1 = Math.max(f.offsetLeft + f.offsetWidth, l.offsetLeft + l.offsetWidth), D = el('dock').style; if (A === 'skyline') { D.left = '0'; D.width = '1920px'; D.borderRadius = '0'; D.height = S.news ? '' : '212px'; } else { D.left = x0 - 20 + 'px'; D.width = x1 - x0 + 40 + 'px'; D.borderRadius = D.height = ''; } D.top = '868px'; if (A === 'widgets') { D.left = x0 - 37 + 'px'; D.width = x1 - x0 + 74 + 'px'; D.top = '782px'; } frost(x0 - 37, x1 - x0 + 74); }
     markCards();
   }
+  function ringSvg(ar) {
+    var r = ring || { name: '', now: true, left: 0 }, q = r.now ? 1 : lpart() / 100, m = r.left, v = r.now ? r.name : m < 60 ? m + ' ' + t().m : Math.floor(m / 60) + ':' + (m % 60 < 10 ? '0' : '') + m % 60;
+    return '<svg width="188" height="188" viewBox="0 0 188 188" fill="none" stroke-width="15" stroke-linecap="round"><circle cx="94" cy="94" r="84" stroke="rgba(255,255,255,.26)"/>' + (q > 0.01 ? '<circle cx="94" cy="94" r="84" stroke="#fff" stroke-dasharray="' + (q * 527.8).toFixed(1) + ' 600" transform="rotate(-90 94 94)"/>' : '') + '</svg><div>' + esc(r.now ? (ar ? 'حان الآن' : 'Now') : ar ? r.name + ' بعد' : r.name + ' in') + '<b' + (r.now ? ' class="s"' : '') + '>' + esc(v) + '</b></div>';
+  }
+  /* Widgets: thin glass. A small copy of the picture, drawn back large, is a soft blur that costs the TV almost nothing; it is painted once a minute with the scene. */
+  var fro = null, frs = null;
+  function frost(dx, dw) {
+    if (!wid()) { if (fro) fro.style.display = 'none'; return; }
+    if (!fro) { fro = document.createElement('canvas'); fro.id = 'frost'; fro.width = 1920; fro.height = 1080; var M = document.querySelector('main'); M.insertBefore(fro, M.firstChild); frs = [1, 2, 3].map(function (i) { var c = document.createElement('canvas'); c.width = 1920 >> i; c.height = 1080 >> i; return c; }); }
+    fro.style.display = 'block'; var from = el('scene'), x = fro.getContext('2d'), ar = S.lang === 'ar';
+    frs.forEach(function (c) { c.getContext('2d').drawImage(from, 0, 0, c.width, c.height); from = c; });
+    x.clearRect(0, 0, 1920, 1080);
+    [[88, 410, 415, 302, 44], [531, 410, 415, 302, 44], [974, 410, 415, 302, 44], [974, 88, 415, 294, 44], [1417, 88, 415, 624, 44]].map(function (r) { return ar ? [1920 - r[0] - r[2], r[1], r[2], r[3], r[4]] : r; }).concat([[dx, 782, dw, 196, 58]]).forEach(function (r) {
+      var X = r[0], Y = r[1], R = X + r[2], B = Y + r[3], q = r[4]; x.save(); x.beginPath(); x.moveTo(X + q, Y); x.arcTo(R, Y, R, B, q); x.arcTo(R, B, X, B, q); x.arcTo(X, B, X, Y, q); x.arcTo(X, Y, R, Y, q); x.closePath(); x.clip();
+      x.drawImage(from, 0, 0, 1920, 1080); var g = x.createLinearGradient(0, Y, 0, B); g.addColorStop(0, 'rgba(255,255,255,.13)'); g.addColorStop(1, 'rgba(255,255,255,.05)'); x.fillStyle = g; x.fillRect(X, Y, r[2], r[3]);
+      x.lineWidth = 4; x.strokeStyle = 'rgba(255,255,255,.34)'; x.stroke(); x.restore(); });
+  }
   var CARDS = [], SLOTS = [], cardAt = -1, hadN = 0, newsN = 0, waveFor = '';
-  function markCards() { if (cardAt < 0 || cardAt >= CARDS.length) cardAt = S.lang === 'ar' ? Math.max(0, CARDS.length - 1) : 0; CARDS.forEach(function (c, i) { c.classList.toggle('f', focus === -5 && i === cardAt); }); }
+  function markCards() { if (!CARDS.length) return; if (cardAt < 0 || cardAt >= CARDS.length) cardAt = S.lang === 'ar' ? Math.max(0, CARDS.length - 1) : 0; CARDS.forEach(function (c, i) { c.classList.toggle('f', focus === -5 && i === cardAt); }); }
   function pressCard() {
     var c = CARDS[cardAt], k = c && c.getAttribute('data-act'); if (!k) return;
     if (k === 'had') { hadN++; drawLay(); } else if (k === 'wx') openWx(); else if (k === 'news') { if (!News.peek(newsN)) return toast(Net.up ? t().loadN : Net.msg('news')); News.pick(newsN); openNews(); }
@@ -502,7 +525,7 @@
   }
   function closePray() { el('prayp').className = ''; if (mode === 'pray') mode = el('newp').className ? 'new' : null; stopAthan(); clearTimeout(prayTO); focus = -1; mark(); }
   function prayerAlert(i) { var m = S.athan; if (m === 0 || m === 1) openPray(i); if ((m === 1 || m === 2) && !S.athanMute) fireAthan(); }
-  function applyNews() { Net.lang(S.lang); el('news').classList.toggle('nblack', S.newsBg === 1); el('news').classList.toggle('nclear', S.newsBg === 2); try { News.config({ lang: S.lang, on: S.news, topics: S.newsTopics, card: S.layout === 'skyline' }); } catch (e) {} }
+  function applyNews() { Net.lang(S.lang); el('news').classList.toggle('nblack', S.newsBg === 1); el('news').classList.toggle('nclear', S.newsBg === 2); try { News.config({ lang: S.lang, on: S.news, topics: S.newsTopics, card: newsCard() }); } catch (e) {} }
 
   /* ---- settings panel ---- */
   var mode = null, sel = 0, rows = [], picking = null;
@@ -723,9 +746,11 @@
     else if (mode === 'all') { if (dir || k === 38 || k === 40) moveAll(dir, k === 40 ? 1 : k === 38 ? -1 : 0); }
     else if (mode && (k === 38 || k === 40)) { sel = (sel + (k === 40 ? 1 : -1) + rows.length) % rows.length; drawPanel(); }
     else if (mode && dir) rows[sel].go(dir);
-    else if (!mode && k === 38) { focus = focus === -4 ? 0 : focus >= 0 ? (gold() && CARDS.length ? -5 : musicOn() || gold() ? -3 : -2) : focus === -5 ? -3 : focus === -3 ? -2 : focus === -2 ? -1 : -2; mark(); }   /* Up: news→tiles→music chip→weather→release */
-    else if (!mode && k === 40) { focus = focus === -2 ? (musicOn() || gold() ? -3 : 0) : focus === -3 ? (gold() && CARDS.length ? -5 : 0) : focus === -5 ? 0 : focus === -4 ? -1 : focus >= 0 ? (newsOn() ? -4 : -1) : 0; mark(); }       /* Down: weather→chip→tiles→news→release */
+    else if (!mode && k === 38) { focus = focus === -4 ? 0 : focus >= 0 ? (gold() && CARDS.length ? -5 : musicOn() || gold() ? -3 : -2) : focus === -5 ? (wid() ? -2 : -3) : focus === -3 ? -2 : focus === -2 ? -1 : -2; mark(); }   /* Up: news→tiles→music chip→weather→release */
+    else if (!mode && k === 40) { focus = wid() && focus === -2 ? -5 : wid() && focus === -3 ? 0 : focus === -2 ? (musicOn() || gold() ? -3 : 0) : focus === -3 ? (gold() && CARDS.length ? -5 : 0) : focus === -5 ? 0 : focus === -4 ? -1 : focus >= 0 ? (newsOn() ? -4 : -1) : 0; mark(); }       /* Down: weather→chip→tiles→news→release */
     else if (!mode && dir && focus === -4) { try { News.move(dir); } catch (x) {} }
+    else if (!mode && dir && wid() && focus === -3 && Music.chipEnd(dir)) { focus = -5; cardAt = (dir > 0) !== (S.lang === 'ar') ? 0 : CARDS.length - 1; mark(); }   /* Widgets: audio, news and sources are one row */
+    else if (!mode && dir && wid() && focus === -5 && cardAt === ((dir > 0) !== (S.lang === 'ar') ? CARDS.length - 1 : 0)) { focus = -3; mark(); }
     else if (!mode && dir && focus === -5) { cardAt = (cardAt + dir * (S.lang === 'ar' ? -1 : 1) + CARDS.length) % CARDS.length; markCards(); }
     else if (!mode && dir && focus === -3) { try { Music.chipMove(dir); } catch (x) {} }
     else if (!mode && dir) { focus = focus < 0 ? (dir > 0 ? 0 : TILES - 1) : (focus + dir + TILES) % TILES; mark(); }
@@ -757,8 +782,8 @@
   HomeKey.set(S.homeKey); ready = true; setupRotate(); drawApps(); draw(); awake(); applyNews();
   if (window.Boot) { var up = Boot.ready(updBusy, function () { if (mode === 'upd') drawPanel(); }), fresh = !!up.updated; setTimeout(function () { showNew(fresh); }, 2500); if (up.failed) setTimeout(function () { toast(fill(t().updBad, { v: up.failed })); }, 2500); }
   function secTick() { if (document.hidden) return; var d = ksa(now()); el('sec').textContent = ':' + pad(d.getUTCSeconds()); }
-  setInterval(function () { if (document.hidden || mode || !gold()) return; if (S.layout === 'window') drawRing(); if (focus !== -5 && S.layout === 'skyline' && News.count() && ++newsT % 4 === 0) { newsN = (newsN + 1) % Math.min(8, News.count()); drawLay(); } }, 5000); var newsT = 0;
-  News.changed(function () { newsN = 0; if (S.layout === 'skyline') drawLay(); });
+  setInterval(function () { if (document.hidden || mode || !gold()) return; if (S.layout === 'window') drawRing(); if (focus !== -5 && newsCard() && News.count() && ++newsT % 4 === 0) { newsN = (newsN + 1) % Math.min(8, News.count()); drawLay(); } }, 5000); var newsT = 0;
+  News.changed(function () { newsN = 0; if (newsCard()) drawLay(); });
   if (gold()) setTimeout(function () { try { readSources(); } catch (e) {} }, 3000);
   secTick(); setInterval(secTick, 1000);                                     /* the clock's live seconds */
   setTimeout(function () { try { if (S.keySnd && !kc && !document.hidden) kcStart(); } catch (e) {} }, 700);   /* have the button sounds loaded before the first press */

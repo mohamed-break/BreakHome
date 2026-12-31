@@ -49,7 +49,7 @@
     function ly(a) { return a >= 0 ? HZ - 95 * Math.pow(a / peak, 0.65) : HZ + 42 * (1 - Math.exp(a / 12)); }
     var dull = { cloud: 0.5, rain: 0.7, storm: 0.75, fog: 0.55, snow: 0.5 }[o.sky] || 0, C = palette(now, dull), lamp = Math.max(0, Math.min(1, (4 - now) / 6));
     var g = ctx.createLinearGradient(0, 0, 0, HZ + 10); g.addColorStop(0, css(C[0])); g.addColorStop(0.55, css(C[1])); g.addColorStop(1, css(C[2]));
-    var bg = choose(o.bg, now), real = null;
+    var bg = choose(o.bg, now), real = null; clean = !!o.clean;
     sunNow = now; var set = null;
     if (bg !== 'desert') { set = layersFor(bg, now); if (set.bad) set = null; else if (!set.ok) set = shownSet; real = set ? set.bg : bg !== 'desert' && layersFor(bg, now).bad ? null : 'wait'; }
     var shown = real || 'desert'; if (last && shown !== last && shown !== 'wait') fadeFrom(); if (shown !== 'wait') last = shown;
@@ -85,7 +85,7 @@
     ls.forEach(function (l) { l.p = photo(l.key); });
     return { bg: bg, ls: ls, ok: ls.every(function (l) { return l.p.ok; }), bad: ls.some(function (l) { return l.p.bad; }) };
   }
-  var shownSet = null, sunNow = 0;
+  var shownSet = null, sunNow = 0, clean = false;
   var cache = {}, last = null, onReady = null;
   function photo(name) {
     var p = cache[name];
@@ -105,8 +105,10 @@
     ctx.globalAlpha = 1;
     if (shownSet !== set) { shownSet = set; var keep = {}; set.ls.forEach(function (l) { keep[l.key] = 1; }); Object.keys(cache).forEach(function (c) { if (!keep[c] && c !== 'mine' && cache[c].ok) delete cache[c]; }); }   /* decoded photos are big: hold only what is on screen */
     if (PHOTOS[set.bg] && PHOTOS[set.bg].raw) return;
+    if (clean) { top = mix(top, [255, 255, 255], 0.65); bot = mix(bot, [255, 255, 255], 0.65); }
     ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = grad(0, HZ, css(mix(top, [110, 118, 130], dull * 0.6)), css(mix(bot, [120, 126, 136], dull * 0.6))); ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'source-over';
+    if (clean) { var dl = Math.max(0, Math.min(1, (now - 1) / 9)); ctx.fillStyle = 'rgba(16,14,40,' + (0.06 + 0.2 * dl) + ')'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = grad(0, 460, 'rgba(12,10,36,.26)', 'rgba(12,10,36,0)'); ctx.fillRect(0, 0, W, 460); return; }   /* Widgets: leave the photo as clear as white text allows */
     var sh = 1 - 0.45 * Math.max(0, Math.min(1, (now - 3) / 9));   /* lighter text shading by day, so daylight looks like daylight */
     ctx.globalAlpha = sh;
     ctx.fillStyle = grad(0, 420, 'rgba(4,8,22,.32)', 'rgba(4,8,22,0)'); ctx.fillRect(0, 0, W, 420);
