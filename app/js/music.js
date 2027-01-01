@@ -166,7 +166,11 @@
   function setLang(l) { if (l === lng) return; lng = l; gen++; busy = bad = false; if (cur && cur.kind === 'radio' && cur.list[cur.i].ar) cur.name = nm(cur.list[cur.i]); reciters = suwar = radios = null; back = []; view = 'root'; sel = 0; paint(); }
 
   el('mList') && el('mList').addEventListener('click', function (e) { var c = e.target.closest('.mrow'); if (c && c.dataset.i != null) { sel = +c.dataset.i; selectRow(); } });
-  if (window.tizen && tizen.tvinputdevice) { ['MediaPlayPause', 'MediaPlay', 'MediaPause', 'MediaFastForward', 'MediaRewind'].forEach(function (k) { try { tizen.tvinputdevice.registerKey(k); } catch (e) {} }); }
+  /* The remote's play/pause button. A TV gives it to the app only if the package has the tv.inputdevice privilege; otherwise it opens Samsung's own
+     playback circle. Only the keys used here are asked for: asking for rewind and forward as well may bring that circle back. */
+  if (window.tizen && tizen.tvinputdevice) (function () { var r = {}; ['MediaPlayPause', 'MediaPlay', 'MediaPause'].forEach(function (k) { try { tizen.tvinputdevice.registerKey(k); r[k] = 'ok'; } catch (e) { r[k] = e.name || 'no'; } }); setTimeout(function () { HomeKey.diag('keys', r); }, 4000); })();
+  var mediaAt = 0;
+  function mediaKey(k, held) { var n = Date.now(); if (held || n - mediaAt < 350) return; mediaAt = n; HomeKey.diag('press', k); if (k === 415 && playing || k === 19 && !playing) return; toggle(); }
 
   /* once, in silence: can this TV's page player handle the live-stream format? */
   setTimeout(function () { try {
@@ -176,7 +180,7 @@
   } catch (e) {} }, 8000);
 
   Net.on(function (up) { if (up && bad && view !== 'root') (view === 'radios' ? loadRadios : loadReciters)(); paint(); });
-  window.Music = { open: open, close: close, move: move, select: selectRow, back: appBack, toggle: toggle, next: next, prev: prev, vol: setVol, lang: setLang, playing: function () { return !!cur; },
+  window.Music = { open: open, close: close, move: move, select: selectRow, back: appBack, toggle: toggle, next: next, prev: prev, key: mediaKey, vol: setVol, lang: setLang, playing: function () { return !!cur; },
     isSurah: isSurah, repaint: function () { paint(); }, info: function () { var d = au && cur && cur.kind === 'surah' && isFinite(au.duration) && au.duration > 0; return { on: !!cur, vol: vol, state: state, status: status(), surah: isSurah(), part: d ? au.currentTime / au.duration : state === 'play' && cur ? 1 : 0 }; }, repeat: toggleRepeat, chipFocus: chipFocus, chipMove: chipMove, chipEnd: chipEnd, chipOK: chipOK,
     isPlaying: function () { return playing; }, pause: function () { if (cur && playing) pause(); }, resume: function () { if (cur && !playing) resume(); } };
 })();

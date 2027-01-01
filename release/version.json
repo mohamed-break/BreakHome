@@ -1,16 +1,16 @@
 {
- "v": "2.14.0",
+ "v": "2.14.1",
  "shell": 1,
  "notes": {
-  "en": "New layout: Widgets. Clear glass cards over the photo, a large clock, and a ring that counts down to the next prayer. Choose it in Settings > Layout. Its photo follows the time of day, and you can pick another under Background.",
-  "ar": "تصميم جديد: بطاقات زجاجية شفافة فوق الصورة، وساعة كبيرة، وحلقة تعد الوقت المتبقي للصلاة القادمة. اختره من الإعدادات > التصميم. تتغير صورته مع وقت اليوم، ويمكنك اختيار صورة أخرى من الخلفية."
+  "en": "The play/pause button on the remote now controls the audio on the home screen. It needs this version installed by hand once. Until then, the TV shows its own playback circle instead.",
+  "ar": "زر التشغيل والإيقاف المؤقت في جهاز التحكم يتحكم الآن في الصوت على الشاشة الرئيسية. يتطلب ذلك تثبيت هذا الإصدار يدويًا مرة واحدة. وإلى ذلك الحين يعرض التلفزيون دائرة التشغيل الخاصة به."
  },
  "ed": {
   "t5": {
    "code": {
-    "u": "release/2.14.0/t5.json",
-    "sha": "34b207bbe1bc73d043f1a61a38489787c9addf74981fb40b908454d6b69e2ce4",
-    "size": 251541
+    "u": "release/2.14.1/t5.json",
+    "sha": "a4df950185f8a8692c77de9dfc1ac809f667388c2d214af6c59e1ef927dd2f01",
+    "size": 252775
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",
@@ -54,9 +54,9 @@
   },
   "t3": {
    "code": {
-    "u": "release/2.14.0/t3.json",
-    "sha": "ab6eaafd054a35a89f17dbe6b398475c757099f0a9c48ef7c69c74577443f5b3",
-    "size": 251727
+    "u": "release/2.14.1/t3.json",
+    "sha": "4d5f48a295897b4a5115f4b884a92a90553a237b74f690e62d49808b25726d62",
+    "size": 252961
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",

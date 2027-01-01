@@ -2,6 +2,17 @@
    The part after "=" is plain JSON. */
 window.CHANGES = [
  {
+  "v": "2.14.1",
+  "en": [
+   "The play/pause button on the remote now controls the audio on the home screen.",
+   "It needs this version installed by hand once. Until then, the TV shows its own playback circle instead."
+  ],
+  "ar": [
+   "زر التشغيل والإيقاف المؤقت في جهاز التحكم يتحكم الآن في الصوت على الشاشة الرئيسية.",
+   "يتطلب ذلك تثبيت هذا الإصدار يدويًا مرة واحدة. وإلى ذلك الحين يعرض التلفزيون دائرة التشغيل الخاصة به."
+  ]
+ },
+ {
   "v": "2.14.0",
   "en": [
    "New layout: Widgets. Clear glass cards over the photo, a large clock, and a ring that counts down to the next prayer.",

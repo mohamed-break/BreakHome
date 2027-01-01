@@ -731,7 +731,7 @@
   document.addEventListener('keydown', function (e) {
     var k = e.keyCode, dir = (k === 39 ? 1 : k === 37 ? -1 : 0) * (S.lang === 'ar' ? -1 : 1);
     if (athPlaying && mode !== 'athan') { closePray(); e.preventDefault(); return; }          /* any key silences the Athan (except while previewing voices) */
-    if (k === 10252 || k === 415 || k === 19) { try { Music.toggle(); } catch (x) {} }     /* remote media keys */
+    if (k === 10252 || k === 415 || k === 19) { try { Music.key(k, e.repeat); } catch (x) {} }     /* remote media keys */
     else if (k === 417) { try { Music.next(); } catch (x) {} }
     else if (k === 412) { try { Music.prev(); } catch (x) {} }
     else if (k === 10009 || k === 27) back();
