@@ -350,9 +350,9 @@
   /* Widgets: thin glass. A small copy of the picture, drawn back large, is a soft blur that costs the TV almost nothing; it is painted once a minute with the scene. */
   var fro = null, frs = null;
   function frost(dx, dw) {
-    if (!wid()) { if (fro) fro.style.display = 'none'; return; }
+    if (!wid()) return;
     if (!fro) { fro = document.createElement('canvas'); fro.id = 'frost'; fro.width = 1920; fro.height = 1080; var M = document.querySelector('main'); M.insertBefore(fro, M.firstChild); frs = [1, 2, 3].map(function (i) { var c = document.createElement('canvas'); c.width = 1920 >> i; c.height = 1080 >> i; return c; }); }
-    fro.style.display = 'block'; var from = el('scene'), x = fro.getContext('2d'), ar = S.lang === 'ar';
+    var from = el('scene'), x = fro.getContext('2d'), ar = S.lang === 'ar';
     frs.forEach(function (c) { c.getContext('2d').drawImage(from, 0, 0, c.width, c.height); from = c; });
     x.clearRect(0, 0, 1920, 1080);
     [[88, 410, 415, 302, 44], [531, 410, 415, 302, 44], [974, 410, 415, 302, 44], [974, 88, 415, 294, 44], [1417, 88, 415, 624, 44]].map(function (r) { return ar ? [1920 - r[0] - r[2], r[1], r[2], r[3], r[4]] : r; }).concat([[dx, 782, dw, 196, 58]]).forEach(function (r) {

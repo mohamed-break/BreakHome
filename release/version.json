@@ -1,16 +1,16 @@
 {
- "v": "2.14.1",
+ "v": "2.14.2",
  "shell": 1,
  "notes": {
-  "en": "The play/pause button on the remote now controls the audio on the home screen. It needs this version installed by hand once. Until then, the TV shows its own playback circle instead.",
-  "ar": "زر التشغيل والإيقاف المؤقت في جهاز التحكم يتحكم الآن في الصوت على الشاشة الرئيسية. يتطلب ذلك تثبيت هذا الإصدار يدويًا مرة واحدة. وإلى ذلك الحين يعرض التلفزيون دائرة التشغيل الخاصة به."
+  "en": "Fixed: the glass cards of the Widgets layout stayed on the screen after changing to a Classic layout.",
+  "ar": "إصلاح: كانت البطاقات الزجاجية لتصميم البطاقات تبقى على الشاشة بعد الانتقال إلى أحد التصميمين الكلاسيكيين."
  },
  "ed": {
   "t5": {
    "code": {
-    "u": "release/2.14.1/t5.json",
-    "sha": "a4df950185f8a8692c77de9dfc1ac809f667388c2d214af6c59e1ef927dd2f01",
-    "size": 252775
+    "u": "release/2.14.2/t5.json",
+    "sha": "b44b68c46fd605db7ab312a73e9be3669858268e14204c7f8da23a79dd843760",
+    "size": 253206
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",
@@ -54,9 +54,9 @@
   },
   "t3": {
    "code": {
-    "u": "release/2.14.1/t3.json",
-    "sha": "4d5f48a295897b4a5115f4b884a92a90553a237b74f690e62d49808b25726d62",
-    "size": 252961
+    "u": "release/2.14.2/t3.json",
+    "sha": "98cf8d48044eae3cc8871e04237ac3e55008f56d55a30d7e88bb67753f523317",
+    "size": 253392
    },
    "assets": {
     "sounds/wood.wav": "3491099883c87d5c8faf5c6e062c75cd61d5470aa40289a99b45581cf1b76c4a",

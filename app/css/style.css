@@ -478,7 +478,7 @@ html.lay.secsm #sec{font-size:54px!important;-webkit-background-clip:border-box;
 .lay #mCtl{margin:0!important}.lay:not(.own) main::before{background:linear-gradient(180deg,rgba(3,8,22,.62),rgba(3,8,22,.3) 45%,rgba(3,8,22,.12) 62%,rgba(3,8,22,.6))}
 .lay .hd.lg{font-size:20px!important;line-height:27px!important}
 /* ---- Widgets: clear glass over the photo, white text, coloured icons ---- */
-#frost{position:absolute;top:0;left:0}
+#frost{display:none;position:absolute;top:0;left:0}.l-widgets #frost{display:block}   /* shown by the layout itself, so no other layout can be left with it */
 html.lay.l-widgets #cal,html.lay.l-widgets #mChip,html.lay.l-widgets #weather,html.lay.l-widgets #dock,html.lay.l-widgets .cd{background:none;border-radius:44px;box-shadow:none}
 .l-widgets #count,.l-widgets #sec,.l-widgets #rt,html.lay.l-widgets #calTitle,.l-widgets #cal::before{display:none!important}
 .l-widgets main,.l-widgets #mChip{text-shadow:0 1px 8px rgba(16,8,40,.42)}
